@@ -1,0 +1,30 @@
+[
+  {
+    "no": 1,
+    "name": "アイシングクッキー缶",
+    "category": "食べもの",
+    "image": "https://shop.r10s.jp/bitebite/cabinet/13646327/imgrc0135884151.jpg",
+    "price": 3600,
+    "comment": "",
+    "links": {
+      "rakuten": "https://item.rakuten.co.jp/bitebite/can-01/",
+      "yahoo": "",
+      "amazon": "",
+      "own": ""
+    }
+  },
+  {
+    "no": 2,
+    "name": "密閉保存ボトル",
+    "category": "キッチン・日用品",
+    "image": "https://shop.r10s.jp/exception5251/cabinet/11219683/11219687/main_image/ex-f01014.jpg",
+    "price": null,
+    "comment": "",
+    "links": {
+      "rakuten": "https://item.rakuten.co.jp/exception5251/ex-f01014/",
+      "yahoo": "",
+      "amazon": "",
+      "own": ""
+    }
+  }
+]

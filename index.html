@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>たんちゃんのおすすめ</title>
+<meta name="description" content="たんちゃんが実際に使って良かったもの・おすすめをまとめたページです。">
+<meta name="theme-color" content="#fff8f1">
+<style>
+  :root {
+    --bg: #fff8f1;
+    --card: #ffffff;
+    --accent: #e8573d;
+    --accent-soft: #fde7df;
+    --text: #3b2f2a;
+    --muted: #8a7a72;
+    --line: #f1e3d8;
+    --radius: 16px;
+    --shadow: 0 2px 10px rgba(120, 70, 40, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 12px; }
+
+  /* ===== ヘッダー（固定しない） ===== */
+  .profile { text-align: center; padding-top: 16px; padding-bottom: 8px; }
+  .profile h1 { margin: 0 0 8px; font-size: 20px; letter-spacing: 0.05em; }
+  .sns { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .sns a {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 36px; padding: 6px 12px;
+    border-radius: 999px; background: var(--card); border: 1px solid var(--line);
+    text-decoration: none; font-size: 13px; font-weight: 600;
+  }
+  .sns a:active { background: var(--accent-soft); }
+
+  /* ===== 検索・表示切替（固定しない） ===== */
+  .tools { display: flex; gap: 8px; align-items: center; padding-top: 8px; padding-bottom: 8px; }
+  .search { flex: 1; position: relative; }
+  .search input {
+    width: 100%; height: 42px; padding: 0 36px 0 14px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+    font-size: 16px; /* 16px未満だとiPhoneで勝手にズームする */
+    color: var(--text); outline: none;
+  }
+  .search input:focus { border-color: var(--accent); }
+  .search .clear {
+    position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    width: 34px; height: 34px; border: 0; background: none; color: var(--muted);
+    font-size: 18px; cursor: pointer; display: none;
+  }
+  .search.has-value .clear { display: block; }
+  .view-toggle { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .view-toggle button {
+    width: 40px; height: 36px; border: 0; border-radius: 999px; background: none;
+    color: var(--muted); font-size: 16px; cursor: pointer;
+  }
+  .view-toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+  /* ===== カテゴリバー（これだけ固定） ===== */
+  .cats {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .cats-inner {
+    display: flex; gap: 6px; overflow-x: auto; white-space: nowrap;
+    padding: 8px 12px; max-width: 720px; margin: 0 auto;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .cats-inner::-webkit-scrollbar { display: none; }
+  .cats button {
+    flex: 0 0 auto; height: 34px; padding: 0 14px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+    color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .cats button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ===== 商品一覧 ===== */
+  .status { color: var(--muted); font-size: 12px; padding: 8px 2px 4px; min-height: 26px; }
+  .items { display: grid; gap: 10px; padding-bottom: 32px; }
+  .items.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 560px) { .items.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .items.list { grid-template-columns: 1fr; }
+
+  .card {
+    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+    overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+  }
+  .thumb {
+    position: relative; aspect-ratio: 1 / 1; background: var(--accent-soft);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb .noimg { color: var(--accent); font-size: 12px; font-weight: 600; opacity: 0.7; }
+  .no-badge {
+    position: absolute; top: 8px; left: 8px;
+    background: var(--accent); color: #fff; font-weight: 800; font-size: 13px;
+    padding: 3px 10px; border-radius: 999px; letter-spacing: 0.03em;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  }
+  .body { padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+  .name {
+    margin: 0; font-size: 14px; font-weight: 700; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    word-break: break-word;
+  }
+  .price { color: var(--accent); font-weight: 800; font-size: 15px; }
+  .price small { font-size: 11px; font-weight: 600; }
+  .comment {
+    margin: 0; font-size: 12px; color: var(--text);
+    background: var(--bg); border-radius: 10px; padding: 6px 8px; word-break: break-word;
+  }
+  .shops { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .shops a {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 44px; padding: 6px 8px; border-radius: 12px;
+    text-decoration: none; font-weight: 700; font-size: 13px; line-height: 1.3; color: #fff;
+  }
+  .shops a.rakuten { background: #bf0000; }
+  .shops a.yahoo { background: #ff0033; }
+  .shops a.amazon { background: #232f3e; }
+  .shops a.own { background: var(--accent); }
+  .shops a:active { opacity: 0.8; }
+  .shops .tag { font-size: 10px; font-weight: 600; opacity: 0.9; margin-left: 4px; }
+
+  /* 一覧表示：画像を左、情報を右 */
+  .items.list .card { flex-direction: row; }
+  .items.list .thumb { flex: 0 0 120px; width: 120px; height: 120px; aspect-ratio: auto; align-self: flex-start; margin: 10px 0 10px 10px; border-radius: 12px; }
+  .items.list .name { -webkit-line-clamp: 2; }
+
+  .empty {
+    grid-column: 1 / -1; text-align: center; padding: 40px 16px;
+    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); color: var(--muted);
+  }
+  .empty strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 4px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 11px; padding: 8px 12px 28px; }
+</style>
+</head>
+<body>
+
+<header class="wrap profile">
+  <h1>たんちゃん</h1>
+  <nav class="sns" aria-label="SNS">
+    <a href="https://www.threads.com/@tanchan_mana" target="_blank" rel="noopener">Threads</a>
+    <a href="https://www.instagram.com/memetansio" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://x.com/tanchan_mama" target="_blank" rel="noopener">X</a>
+    <a href="https://room.rakuten.co.jp/room_e095091a4b/items" target="_blank" rel="noopener">楽天ROOM</a>
+  </nav>
+</header>
+
+<div class="wrap tools">
+  <div class="search" id="searchBox">
+    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off"
+           placeholder="商品名 または No.12 で検索" aria-label="商品名または商品番号で検索">
+    <button class="clear" id="clearBtn" type="button" aria-label="検索をクリア">×</button>
+  </div>
+  <div class="view-toggle" role="group" aria-label="表示切替">
+    <button type="button" id="gridBtn" aria-pressed="true" aria-label="グリッド表示">▦</button>
+    <button type="button" id="listBtn" aria-pressed="false" aria-label="一覧表示">☰</button>
+  </div>
+</div>
+
+<div class="cats">
+  <div class="cats-inner" id="cats" role="tablist" aria-label="カテゴリ"></div>
+</div>
+
+<main class="wrap">
+  <div class="status" id="status" aria-live="polite">読み込み中…</div>
+  <div class="items grid" id="items"></div>
+</main>
+
+<footer>※ 当ページはアフィリエイトリンクを含みます。価格は掲載時点のもので、変わることがあります。</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // カテゴリは8種類で固定（表記・順番もこのまま）
+  var CATEGORIES = [
+    "知育・療育",
+    "おもちゃ・工作",
+    "子ども用品",
+    "キッチン・日用品",
+    "食べもの",
+    "家具・暮らし",
+    "旅行",
+    "習い事"
+  ];
+  var ALL = "すべて";
+
+  var state = {
+    products: [],
+    category: ALL,
+    query: "",
+    view: "grid"
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var itemsEl = $("items");
+  var statusEl = $("status");
+  var catsEl = $("cats");
+  var qEl = $("q");
+
+  // ---- 表示切替の記憶 ----
+  try {
+    var savedView = localStorage.getItem("view");
+    if (savedView === "list" || savedView === "grid") state.view = savedView;
+  } catch (e) {}
+
+  // ---- カテゴリタブ ----
+  function buildTabs() {
+    catsEl.innerHTML = "";
+    [ALL].concat(CATEGORIES).forEach(function (name) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.textContent = name;
+      b.setAttribute("aria-selected", name === state.category ? "true" : "false");
+      b.addEventListener("click", function () {
+        state.category = name;
+        Array.prototype.forEach.call(catsEl.children, function (el) {
+          el.setAttribute("aria-selected", el === b ? "true" : "false");
+        });
+        b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+        render();
+      });
+      catsEl.appendChild(b);
+    });
+  }
+
+  // ---- 文字の正規化（全角→半角、大文字→小文字） ----
+  function norm(s) {
+    s = String(s == null ? "" : s);
+    if (s.normalize) s = s.normalize("NFKC");
+    return s.toLowerCase().replace(/\s+/g, " ").trim();
+  }
+
+  // 「12」「No.12」「no12」「Ｎｏ．１２」「#12」などを番号として読む
+  function parseNumberQuery(q) {
+    var m = q.match(/^(?:no\.?|№|#)?\s*(\d+)$/);
+    return m ? parseInt(m[1], 10) : null;
+  }
+
+  // ---- 安全なURLだけ使う ----
+  function safeUrl(u) {
+    if (typeof u !== "string") return "";
+    u = u.trim();
+    return /^https?:\/\//i.test(u) ? u : "";
+  }
+
+  function isSearchUrl(u) {
+    return /shopping\.yahoo\.co\.jp\/search/i.test(u) ||
+           /amazon\.co\.jp\/s[?\/]/i.test(u) ||
+           /search\.rakuten\.co\.jp/i.test(u);
+  }
+
+  function shopButtons(links) {
+    links = links || {};
+    var defs = [];
+    var r = safeUrl(links.rakuten);
+    if (r) defs.push({ cls: "rakuten", url: r, label: /room\.rakuten\.co\.jp/i.test(r) ? "楽天ROOMで見る" : "楽天市場で見る" });
+    var y = safeUrl(links.yahoo);
+    if (y) defs.push({ cls: "yahoo", url: y, label: "Yahoo!ショッピングで見る" });
+    var a = safeUrl(links.amazon);
+    if (a) defs.push({ cls: "amazon", url: a, label: "Amazonで見る" });
+    var o = safeUrl(links.own);
+    if (o) defs.push({ cls: "own", url: o, label: "公式サイトで見る" });
+
+    var box = document.createElement("div");
+    box.className = "shops";
+    defs.forEach(function (d) {
+      var el = document.createElement("a");
+      el.className = d.cls;
+      el.href = d.url;
+      el.target = "_blank";
+      el.rel = "noopener sponsored";
+      el.appendChild(document.createTextNode(d.label));
+      if (isSearchUrl(d.url)) {
+        var t = document.createElement("span");
+        t.className = "tag";
+        t.textContent = "（検索結果）";
+        el.appendChild(t);
+      }
+      box.appendChild(el);
+    });
+    return defs.length ? box : null;
+  }
+
+  function card(p) {
+    var c = document.createElement("article");
+    c.className = "card";
+    c.id = "no-" + p.no;
+
+    // 画像（読み込めなくても枠のサイズは保つ）
+    var th = document.createElement("div");
+    th.className = "thumb";
+    var noimg = document.createElement("span");
+    noimg.className = "noimg";
+    noimg.textContent = "画像準備中";
+    var img = safeUrl(p.image);
+    var im = null;
+    if (img) {
+      im = document.createElement("img");
+      im.loading = "lazy";
+      im.decoding = "async";
+      im.alt = p.name || "";
+      im.referrerPolicy = "no-referrer";
+      im.src = img;
+      im.addEventListener("error", function () {
+        if (im.parentNode) im.parentNode.removeChild(im);
+      });
+    }
+    // 「画像準備中」は常に下に敷き、画像が出ればその上に重なる（読み込めなければ画像を消すだけ）
+    th.appendChild(noimg);
+    if (im) th.appendChild(im);
+    var badge = document.createElement("span");
+    badge.className = "no-badge";
+    badge.textContent = "No." + p.no;
+    th.appendChild(badge);
+    c.appendChild(th);
+
+    var body = document.createElement("div");
+    body.className = "body";
+
+    var h = document.createElement("h2");
+    h.className = "name";
+    h.textContent = p.name || "";
+    body.appendChild(h);
+
+    if (typeof p.price === "number" && isFinite(p.price)) {
+      var pr = document.createElement("div");
+      pr.className = "price";
+      pr.textContent = p.price.toLocaleString("ja-JP");
+      var yen = document.createElement("small");
+      yen.textContent = "円";
+      pr.appendChild(yen);
+      body.appendChild(pr);
+    }
+
+    if (p.comment) {
+      var cm = document.createElement("p");
+      cm.className = "comment";
+      cm.textContent = p.comment;
+      body.appendChild(cm);
+    }
+
+    var shops = shopButtons(p.links);
+    if (shops) body.appendChild(shops);
+
+    c.appendChild(body);
+    return c;
+  }
+
+  function emptyBox(title, text) {
+    var e = document.createElement("div");
+    e.className = "empty";
+    var s = document.createElement("strong");
+    s.textContent = title;
+    e.appendChild(s);
+    e.appendChild(document.createTextNode(text));
+    return e;
+  }
+
+  function render() {
+    itemsEl.className = "items " + state.view;
+    $("gridBtn").setAttribute("aria-pressed", state.view === "grid" ? "true" : "false");
+    $("listBtn").setAttribute("aria-pressed", state.view === "list" ? "true" : "false");
+
+    var q = norm(state.query);
+    var num = q ? parseNumberQuery(q) : null;
+    var list;
+
+    if (num !== null) {
+      // 番号検索はカテゴリに関係なく全商品から探す（「No.〇〇で探してね」の案内用）
+      list = state.products.filter(function (p) { return p.no === num; });
+      // 数字だけの入力なら、商品名にその数字を含むものも後ろに出す
+      if (!/^(?:no|№|#)/.test(q)) {
+        state.products.forEach(function (p) {
+          if (p.no !== num && norm(p.name).indexOf(q) !== -1) list.push(p);
+        });
+      }
+    } else {
+      list = state.products.filter(function (p) {
+        if (state.category !== ALL && p.category !== state.category) return false;
+        if (q && norm(p.name).indexOf(q) === -1) return false;
+        return true;
+      });
+    }
+
+    itemsEl.innerHTML = "";
+    if (list.length === 0) {
+      if (q) {
+        itemsEl.appendChild(emptyBox("見つかりませんでした", "商品名や番号（例：No.12）をもう一度確かめてみてください。"));
+      } else if (state.category !== ALL) {
+        itemsEl.appendChild(emptyBox("準備中です", "「" + state.category + "」の商品はただいま準備中です。もう少しお待ちください。"));
+      } else {
+        itemsEl.appendChild(emptyBox("準備中です", "商品はただいま準備中です。"));
+      }
+    } else {
+      var frag = document.createDocumentFragment();
+      list.forEach(function (p) { frag.appendChild(card(p)); });
+      itemsEl.appendChild(frag);
+    }
+
+    if (num !== null) {
+      statusEl.textContent = "No." + num + " の検索結果：" + list.length + "件（全カテゴリから検索）";
+    } else if (q) {
+      statusEl.textContent = "「" + state.query.trim() + "」の検索結果：" + list.length + "件";
+    } else {
+      statusEl.textContent = state.category + "：" + list.length + "件";
+    }
+  }
+
+  // ---- データの読み込み（キャッシュを避ける） ----
+  function load() {
+    var url = "products.json?v=" + Date.now();
+    fetch(url, { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!Array.isArray(data)) throw new Error("products.json は配列にしてください");
+        state.products = data.filter(function (p) {
+          var ok = p && typeof p.no === "number" && p.name;
+          if (!ok) console.warn("[products.json] no か name が無い商品を飛ばしました:", p);
+          else if (CATEGORIES.indexOf(p.category) === -1)
+            console.warn("[products.json] カテゴリ名が一致しません（「すべて」にだけ表示されます）: No." + p.no, p.category);
+          return ok;
+        });
+        var seen = {};
+        state.products.forEach(function (p) {
+          if (seen[p.no]) console.warn("[products.json] 商品番号が重複しています: No." + p.no);
+          seen[p.no] = true;
+        });
+        applyHash();
+        render();
+      })
+      .catch(function (err) {
+        console.error(err);
+        statusEl.textContent = "";
+        itemsEl.className = "items list";
+        itemsEl.innerHTML = "";
+        itemsEl.appendChild(emptyBox("読み込めませんでした", "時間をおいてページを開き直してください。"));
+      });
+  }
+
+  // URL末尾が #12 や #no-12 のときは、その番号で検索した状態で開く
+  function applyHash() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    var m = h.match(/^(?:no-?)?(\d+)$/i);
+    if (m) {
+      state.query = "No." + m[1];
+      qEl.value = state.query;
+      $("searchBox").classList.add("has-value");
+    }
+  }
+
+  window.addEventListener("hashchange", function () { applyHash(); render(); });
+
+  // ---- 操作 ----
+  qEl.addEventListener("input", function () {
+    state.query = qEl.value;
+    $("searchBox").classList.toggle("has-value", !!qEl.value);
+    render();
+  });
+  qEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") qEl.blur(); // スマホでキーボードを閉じる
+  });
+  $("clearBtn").addEventListener("click", function () {
+    qEl.value = "";
+    state.query = "";
+    $("searchBox").classList.remove("has-value");
+    render();
+  });
+  function setView(v) {
+    state.view = v;
+    try { localStorage.setItem("view", v); } catch (e) {}
+    render();
+  }
+  $("gridBtn").addEventListener("click", function () { setView("grid"); });
+  $("listBtn").addEventListener("click", function () { setView("list"); });
+
+  buildTabs();
+  load();
+})();
+</script>
+</body>
+</html>
