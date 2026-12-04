@@ -102,11 +102,12 @@
   }
   .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .thumb .noimg { color: var(--accent); font-size: 12px; font-weight: 600; opacity: 0.7; }
+  /* 価格と商品番号の行（番号は右寄せで、画像にかぶらない） */
+  .meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 28px; }
   .no-badge {
-    position: absolute; top: 8px; left: 8px;
-    background: var(--accent); color: #fff; font-weight: 800; font-size: 13px;
-    padding: 3px 10px; border-radius: 999px; letter-spacing: 0.03em;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    flex: 0 0 auto; margin-left: auto;
+    background: var(--accent); color: #fff; font-weight: 800; font-size: 14px;
+    padding: 3px 12px; border-radius: 999px; letter-spacing: 0.03em;
   }
   .body { padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
   .name {
@@ -324,10 +325,6 @@
     // 「画像準備中」は常に下に敷き、画像が出ればその上に重なる（読み込めなければ画像を消すだけ）
     th.appendChild(noimg);
     if (im) th.appendChild(im);
-    var badge = document.createElement("span");
-    badge.className = "no-badge";
-    badge.textContent = "No." + p.no;
-    th.appendChild(badge);
     c.appendChild(th);
 
     var body = document.createElement("div");
@@ -338,6 +335,9 @@
     h.textContent = p.name || "";
     body.appendChild(h);
 
+    // 価格（左）と商品番号（右）を同じ行に並べる。価格が無くても番号は右に出す
+    var meta = document.createElement("div");
+    meta.className = "meta";
     if (typeof p.price === "number" && isFinite(p.price)) {
       var pr = document.createElement("div");
       pr.className = "price";
@@ -345,8 +345,13 @@
       var yen = document.createElement("small");
       yen.textContent = "円";
       pr.appendChild(yen);
-      body.appendChild(pr);
+      meta.appendChild(pr);
     }
+    var badge = document.createElement("span");
+    badge.className = "no-badge";
+    badge.textContent = "No." + p.no;
+    meta.appendChild(badge);
+    body.appendChild(meta);
 
     if (p.comment) {
       var cm = document.createElement("p");
