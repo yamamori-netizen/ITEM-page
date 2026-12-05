@@ -277,7 +277,7 @@
 
   // 楽天の商品画像URLを縮小版のURLに変える（対象外なら空文字）
   function thumbUrl(u) {
-    var m = u.match(/^https?:\/\/(?:shop\.r10s\.jp|image\.rakuten\.co\.jp)\/([^?#]+)/i);
+    var m = u.match(/^https?:\/\/(?:t?shop\.r10s\.jp|image\.rakuten\.co\.jp)\/([^?#]+)/i);
     if (m) return "https://thumbnail.image.rakuten.co.jp/@0_mall/" + m[1] + "?_ex=400x400";
     if (/^https?:\/\/thumbnail\.image\.rakuten\.co\.jp\//i.test(u) && !/_ex=/.test(u))
       return u + (u.indexOf("?") === -1 ? "?" : "&") + "_ex=400x400";
