@@ -2,7 +2,7 @@
 
 InstagramのプロフィールリンクとThreadsの固定ポストから飛ばす、商品紹介ページです。
 
-- 公開URL：**https://yamamori-netizen.github.io/ITEM-page/**（Pages有効化後に開けるようになります）
+- 公開URL：**https://shop.maple-me.com/**（独自ドメイン。旧URL https://yamamori-netizen.github.io/ITEM-page/ からも自動で転送されます）
 - リポジトリ：**https://github.com/yamamori-netizen/ITEM-page**
 
 ## しくみ
@@ -92,6 +92,12 @@ URLが `""` のお店ボタンは表示されません。Yahoo!ショッピン�
 4. **Build and deployment** の Source を「Deploy from a branch」にし、Branch に `main`、フォルダに `/ (root)` を指定して **Save**
 5. 数分後、同じ画面の上部に公開URL（`https://ユーザー名.github.io/リポジトリ名/`）が出るので開いて確認する
 6. そのURLを、Instagramのプロフィールリンクと、Threadsの固定ポストに設定する
+
+## 独自ドメイン（shop.maple-me.com）の設定
+
+- お名前.com の DNS に `shop` の CNAME レコード（値：`yamamori-netizen.github.io`）を登録済み
+- リポジトリ直下の `CNAME` ファイルに `shop.maple-me.com` と書いてある。**このファイルは消さないこと**（消すと独自ドメインが外れます）
+- GitHub の Settings → Pages で「Enforce HTTPS」にチェック
 
 ## うまく表示されないとき
 
