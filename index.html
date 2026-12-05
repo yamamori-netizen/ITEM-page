@@ -145,6 +145,11 @@
   }
   .empty strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 4px; }
 
+  .more { display: none; margin: 0 auto 28px; min-height: 44px; padding: 0 28px;
+    border-radius: 999px; border: 1px solid var(--accent); background: var(--card);
+    color: var(--accent); font-weight: 700; font-size: 14px; cursor: pointer; }
+  .more.show { display: block; }
+
   footer { text-align: center; color: var(--muted); font-size: 11px; padding: 8px 12px 28px; }
 </style>
 </head>
@@ -179,6 +184,8 @@
 <main class="wrap">
   <div class="status" id="status" aria-live="polite">読み込み中…</div>
   <div class="items grid" id="items"></div>
+  <div id="sentinel" aria-hidden="true" style="height:1px"></div>
+  <button type="button" class="more" id="moreBtn">もっと見る</button>
 </main>
 
 <footer>※ 当ページはアフィリエイトリンクを含みます。価格は掲載時点のもので、変わることがあります。</footer>
@@ -204,8 +211,13 @@
     products: [],
     category: ALL,
     query: "",
-    view: "grid"
+    view: "grid",
+    list: [],   // 今の条件で絞り込んだ商品
+    shown: 0    // そのうち画面に描いた件数
   };
+
+  // 商品が多くても軽く動くよう、最初は PAGE 件だけ描き、スクロールで続きを足す
+  var PAGE = 30;
 
   var $ = function (id) { return document.getElementById(id); };
   var itemsEl = $("items");
@@ -258,6 +270,15 @@
     if (typeof u !== "string") return "";
     u = u.trim();
     return /^https?:\/\//i.test(u) ? u : "";
+  }
+
+  // 楽天の商品画像URLを縮小版のURLに変える（対象外なら空文字）
+  function thumbUrl(u) {
+    var m = u.match(/^https?:\/\/(?:shop\.r10s\.jp|image\.rakuten\.co\.jp)\/([^?#]+)/i);
+    if (m) return "https://thumbnail.image.rakuten.co.jp/@0_mall/" + m[1] + "?_ex=400x400";
+    if (/^https?:\/\/thumbnail\.image\.rakuten\.co\.jp\//i.test(u) && !/_ex=/.test(u))
+      return u + (u.indexOf("?") === -1 ? "?" : "&") + "_ex=400x400";
+    return "";
   }
 
   function isSearchUrl(u) {
@@ -317,8 +338,11 @@
       im.decoding = "async";
       im.alt = p.name || "";
       im.referrerPolicy = "no-referrer";
-      im.src = img;
+      // 楽天の画像は縮小版（400px）を使って通信量を減らす。読めなければ元の画像、それもだめなら「画像準備中」
+      var small = thumbUrl(img);
+      im.src = small || img;
       im.addEventListener("error", function () {
+        if (small && im.src !== img) { im.src = img; small = ""; return; }
         if (im.parentNode) im.parentNode.removeChild(im);
       });
     }
@@ -392,13 +416,13 @@
       // 数字だけの入力なら、商品名にその数字を含むものも後ろに出す
       if (!/^(?:no|№|#)/.test(q)) {
         state.products.forEach(function (p) {
-          if (p.no !== num && norm(p.name).indexOf(q) !== -1) list.push(p);
+          if (p.no !== num && p._n.indexOf(q) !== -1) list.push(p);
         });
       }
     } else {
       list = state.products.filter(function (p) {
         if (state.category !== ALL && p.category !== state.category) return false;
-        if (q && norm(p.name).indexOf(q) === -1) return false;
+        if (q && p._n.indexOf(q) === -1) return false;
         return true;
       });
     }
@@ -412,11 +436,10 @@
       } else {
         itemsEl.appendChild(emptyBox("準備中です", "商品はただいま準備中です。"));
       }
-    } else {
-      var frag = document.createDocumentFragment();
-      list.forEach(function (p) { frag.appendChild(card(p)); });
-      itemsEl.appendChild(frag);
     }
+    state.list = list;
+    state.shown = 0;
+    renderMore();
 
     if (num !== null) {
       statusEl.textContent = "No." + num + " の検索結果：" + list.length + "件（全カテゴリから検索）";
@@ -442,6 +465,7 @@
           if (!ok) console.warn("[products.json] no か name が無い商品を飛ばしました:", p);
           else if (CATEGORIES.indexOf(p.category) === -1)
             console.warn("[products.json] カテゴリ名が一致しません（「すべて」にだけ表示されます）: No." + p.no, p.category);
+          if (ok) p._n = norm(p.name); // 検索用に正規化した商品名を先に作っておく
           return ok;
         });
         var seen = {};
@@ -461,6 +485,27 @@
       });
   }
 
+  // 続きを PAGE 件ずつ描く
+  function renderMore() {
+    var list = state.list;
+    if (state.shown < list.length) {
+      var end = Math.min(state.shown + PAGE, list.length);
+      var frag = document.createDocumentFragment();
+      for (var i = state.shown; i < end; i++) frag.appendChild(card(list[i]));
+      itemsEl.appendChild(frag);
+      state.shown = end;
+    }
+    $("moreBtn").classList.toggle("show", state.shown < list.length);
+  }
+
+  // 一番下に近づいたら自動で続きを描く（使えないブラウザは「もっと見る」ボタンで）
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting && state.shown < state.list.length) renderMore();
+    }, { rootMargin: "800px 0px" }).observe($("sentinel"));
+  }
+  $("moreBtn").addEventListener("click", renderMore);
+
   // URL末尾が #12 や #no-12 のときは、その番号で検索した状態で開く
   function applyHash() {
     var h = decodeURIComponent(location.hash.replace(/^#/, ""));
@@ -475,10 +520,12 @@
   window.addEventListener("hashchange", function () { applyHash(); render(); });
 
   // ---- 操作 ----
+  var searchTimer = null;
   qEl.addEventListener("input", function () {
     state.query = qEl.value;
     $("searchBox").classList.toggle("has-value", !!qEl.value);
-    render();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(render, 150); // 入力のたびに描き直さず、少し待ってから
   });
   qEl.addEventListener("keydown", function (e) {
     if (e.key === "Enter") qEl.blur(); // スマホでキーボードを閉じる
