@@ -8,5 +8,88 @@
     "end": "",
     "text": "楽天市場 開催中のセール・キャンペーン",
     "button": "セール会場を見る"
+  },
+  {
+    "name": "A8 ワンダーボックス",
+    "href": "https://px.a8.net/svt/ejp?a8mat=4BIL0A+9MID62+4GM8+5ZMCH",
+    "img": "https://www23.a8.net/svt/bgt?aid=261207514582&wid=004&eno=01&mid=s00000020816001006000&mc=1",
+    "pixel": "https://www16.a8.net/0.gif?a8mat=4BIL0A+9MID62+4GM8+5ZMCH",
+    "alt": "STEAM通信教材 ワンダーボックス",
+    "text": "STEAM通信教材 ワンダーボックス",
+    "button": "サイトを見る",
+    "start": "",
+    "end": ""
+  },
+  {
+    "name": "楽天 ママ割",
+    "href": "https://hb.afl.rakuten.co.jp/hsc/5a7c1449.489a936c.5a3a898d.b500813a/_RTLink162732?link_type=pict&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJwaWN0IiwiY29sIjoxLCJjYXQiOiIxMTAiLCJiYW4iOjE2MzkzNjIsImFtcCI6ZmFsc2V9",
+    "img": "https://hbb.afl.rakuten.co.jp/hsb/5a7c1449.489a936c.5a3a898d.b500813a/?me_id=1&me_adv_id=1639362&t=pict",
+    "alt": "楽天ママ割 ママ・パパ向けの特典",
+    "text": "楽天ママ割 ママ・パパ向けの特典",
+    "button": "楽天で見る",
+    "start": "",
+    "end": ""
+  },
+  {
+    "name": "A8 デジタネ",
+    "href": "https://px.a8.net/svt/ejp?a8mat=4BIL0A+9KQ2CQ+3ZMA+63H8H",
+    "img": "https://www21.a8.net/svt/bgt?aid=261207514579&wid=004&eno=01&mid=s00000018613001024000&mc=1",
+    "pixel": "https://www16.a8.net/0.gif?a8mat=4BIL0A+9KQ2CQ+3ZMA+63H8H",
+    "alt": "小中学生向けプログラミング デジタネ",
+    "text": "小中学生向けプログラミング デジタネ",
+    "button": "サイトを見る",
+    "start": "",
+    "end": ""
+  },
+  {
+    "name": "楽天 季節特集（自動更新）",
+    "href": "https://hb.afl.rakuten.co.jp/hsc/5a7c13ee.065a2511.5a3a898d.b500813a/_RTLink162732?link_type=pict&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJwaWN0IiwiY29sIjoxLCJjYXQiOiI1OCIsImJhbiI6MzIzMDk1MiwiYW1wIjpmYWxzZX0%3D",
+    "img": "https://hbb.afl.rakuten.co.jp/hsb/5a7c13ee.065a2511.5a3a898d.b500813a/?me_id=1&me_adv_id=3230952&t=pict",
+    "alt": "楽天市場 季節の特集",
+    "text": "楽天市場 季節の特集",
+    "button": "楽天で見る",
+    "start": "",
+    "end": ""
+  },
+  {
+    "name": "A8 LITALICOワンダー",
+    "href": "https://px.a8.net/svt/ejp?a8mat=4BIL0A+9N3SRU+45KQ+656YP",
+    "img": "https://www28.a8.net/svt/bgt?aid=261207514583&wid=004&eno=01&mid=s00000019385001032000&mc=1",
+    "pixel": "https://www10.a8.net/0.gif?a8mat=4BIL0A+9N3SRU+45KQ+656YP",
+    "alt": "IT×ものづくり教室 LITALICOワンダー",
+    "text": "IT×ものづくり教室 LITALICOワンダー",
+    "button": "サイトを見る",
+    "start": "",
+    "end": ""
+  },
+  {
+    "name": "楽天 タイムセール",
+    "href": "https://hb.afl.rakuten.co.jp/hsc/5a7c146d.36a0d486.5a3a898d.b500813a/_RTLink162732?link_type=pict&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJwaWN0IiwiY29sIjoxLCJjYXQiOiIxMDIiLCJiYW4iOjE1MjQxNTIsImFtcCI6ZmFsc2V9",
+    "img": "https://hbb.afl.rakuten.co.jp/hsb/5a7c146d.36a0d486.5a3a898d.b500813a/?me_id=1&me_adv_id=1524152&t=pict",
+    "alt": "楽天市場 タイムセール",
+    "text": "楽天市場 タイムセール",
+    "button": "楽天で見る",
+    "start": "",
+    "end": ""
+  },
+  {
+    "name": "楽天 ふるさと納税",
+    "href": "https://hb.afl.rakuten.co.jp/hsc/5a7c1433.09433512.5a3a898d.b500813a/_RTLink162732?link_type=pict&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJwaWN0IiwiY29sIjoxLCJjYXQiOiIxMDMiLCJiYW4iOjE1NjQ2MTAsImFtcCI6ZmFsc2V9",
+    "img": "https://hbb.afl.rakuten.co.jp/hsb/5a7c1433.09433512.5a3a898d.b500813a/?me_id=1&me_adv_id=1564610&t=pict",
+    "alt": "楽天ふるさと納税",
+    "text": "楽天ふるさと納税",
+    "button": "楽天で見る",
+    "start": "",
+    "end": ""
+  },
+  {
+    "name": "楽天 楽天スーパーDEAL",
+    "href": "https://hb.afl.rakuten.co.jp/hsc/5a7c131b.36b56fa2.5a3a898d.b500813a/_RTLink162732?link_type=pict&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJwaWN0IiwiY29sIjoxLCJjYXQiOiIxMTMiLCJiYW4iOjEyNTE4MjEsImFtcCI6ZmFsc2V9",
+    "img": "https://hbb.afl.rakuten.co.jp/hsb/5a7c131b.36b56fa2.5a3a898d.b500813a/?me_id=1&me_adv_id=1251821&t=pict",
+    "alt": "楽天スーパーDEAL ポイント高還元",
+    "text": "楽天スーパーDEAL ポイント高還元",
+    "button": "楽天で見る",
+    "start": "",
+    "end": ""
   }
 ]

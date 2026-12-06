@@ -523,8 +523,8 @@
   }
 
   // 続きを PAGE 件ずつ描く
-  // ---- セールのバナー（banners.json。商品カード1枚分の大きさで、商品11件ごとに1つ差し込む。無ければ何もしない） ----
-  var BANNER_EVERY = 11; // 商品11件ごと＝12枠目にバナー
+  // ---- セールのバナー（banners.json。商品カード1枚分の大きさで、商品47件ごとに1つ差し込む。無ければ何もしない） ----
+  var BANNER_EVERY = 47; // 商品47件ごと＝48枠目にバナー（12/7 本人「挟み込みが多い」→カードで47件ごとを選択）
   var banners = [];
   function loadBanners() {
     fetch("banners.json?v=" + Date.now(), { cache: "no-store" })
@@ -583,6 +583,14 @@
     btn.rel = "nofollow sponsored noopener";
     btn.textContent = b.button || "セール会場を見る";
     box.appendChild(btn);
+    // A8のバナーは表示計測用の1×1画像も一緒に置く（A8のタグどおり）
+    if (safeUrl(b.pixel)) {
+      var px = document.createElement("img");
+      px.src = safeUrl(b.pixel);
+      px.width = 1; px.height = 1; px.alt = "";
+      px.style.cssText = "position:absolute;width:1px;height:1px;opacity:0;";
+      box.appendChild(px);
+    }
     body.appendChild(box);
     c.appendChild(body);
     return c;
