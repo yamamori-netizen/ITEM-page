@@ -295,6 +295,15 @@
     return /^https?:\/\//i.test(u) ? u : "";
   }
 
+  // 旅行サイトへのリンクならボタン名を返す（アフィリンク内の飛び先URLも見る）
+  function travelLabel(u) {
+    var t = u;
+    try { t = decodeURIComponent(u); } catch (e) {}
+    if (/travel\.rakuten\.co\.jp/i.test(t)) return "楽天トラベルで見る";
+    if (/travel\.yahoo\.co\.jp/i.test(t)) return "Yahoo!トラベルで見る";
+    return "";
+  }
+
   // 楽天の商品画像URLを縮小版のURLに変える（対象外なら空文字）
   function thumbUrl(u) {
     var m = u.match(/^https?:\/\/(?:t?shop\.r10s\.jp|image\.rakuten\.co\.jp)\/([^?#]+)/i);
@@ -314,13 +323,14 @@
     links = links || {};
     var defs = [];
     var r = safeUrl(links.rakuten);
-    if (r) defs.push({ cls: "rakuten", url: r, label: /room\.rakuten\.co\.jp/i.test(r) ? "楽天ROOMで見る" : "楽天市場で見る" });
+    if (r) defs.push({ cls: "rakuten", url: r, label: travelLabel(r) || (/room\.rakuten\.co\.jp/i.test(r) ? "楽天ROOMで見る" : "楽天市場で見る") });
     var y = safeUrl(links.yahoo);
-    if (y) defs.push({ cls: "yahoo", url: y, label: "Yahoo!で見る" });
+    if (y) defs.push({ cls: "yahoo", url: y, label: travelLabel(y) || "Yahoo!で見る" });
     var a = safeUrl(links.amazon);
     if (a) defs.push({ cls: "amazon", url: a, label: "Amazonで見る" });
     var o = safeUrl(links.own);
-    if (o) defs.push({ cls: "own", url: o, label: "公式サイトで見る" });
+    // 旅行サイトならサービス名、それ以外（A8の習い事など）は「サイトを見る」
+    if (o) defs.push({ cls: "own", url: o, label: travelLabel(o) || "サイトを見る" });
 
     var box = document.createElement("div");
     box.className = "shops";
