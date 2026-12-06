@@ -109,6 +109,10 @@
   .items.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 560px) { .items.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .items.list { grid-template-columns: 1fr; }
+  /* セールのバナー（一覧の途中に商品カード1枚分の大きさで差し込む。2026-12-06 本人要望） */
+  .promo .promo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; display: block; }
+  .promo .promo-text { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.4; }
+  .promo .pr-badge { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
 
   .card {
     background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
@@ -519,12 +523,81 @@
   }
 
   // 続きを PAGE 件ずつ描く
+  // ---- セールのバナー（banners.json。商品カード1枚分の大きさで、商品11件ごとに1つ差し込む。無ければ何もしない） ----
+  var BANNER_EVERY = 11; // 商品11件ごと＝12枠目にバナー
+  var banners = [];
+  function loadBanners() {
+    fetch("banners.json?v=" + Date.now(), { cache: "no-store" })
+      .then(function (res) { return res.ok ? res.json() : []; })
+      .then(function (data) {
+        var today = new Date();
+        banners = (Array.isArray(data) ? data : []).filter(function (b) {
+          if (!b || !safeUrl(b.href) || !safeUrl(b.img)) return false;
+          if (b.start && today < new Date(b.start + "T00:00:00+09:00")) return false;
+          if (b.end && today > new Date(b.end + "T23:59:59+09:00")) return false;
+          return true;
+        });
+        if (banners.length && state.products.length) render();
+      })
+      .catch(function () { banners = []; });
+  }
+  function promo(k) {
+    var b = banners[k % banners.length];
+    var href = safeUrl(b.href);
+    // 商品カードと同じ形（画像＋文字＋ボタン）で1枠ぶん
+    var c = document.createElement("article");
+    c.className = "card promo";
+    var th = document.createElement("a");
+    th.className = "thumb";
+    th.href = href;
+    th.target = "_blank";
+    th.rel = "nofollow sponsored noopener";
+    var im = document.createElement("img");
+    im.className = "promo-img";
+    im.src = safeUrl(b.img);
+    im.alt = b.alt || "セール情報";
+    im.loading = "lazy";
+    im.referrerPolicy = "no-referrer-when-downgrade";
+    im.addEventListener("error", function () { if (c.parentNode) c.parentNode.removeChild(c); });
+    th.appendChild(im);
+    c.appendChild(th);
+    var body = document.createElement("div");
+    body.className = "body";
+    var t = document.createElement("p");
+    t.className = "promo-text";
+    t.textContent = b.text || "開催中のセール・キャンペーン";
+    body.appendChild(t);
+    var meta = document.createElement("div");
+    meta.className = "meta";
+    var pr = document.createElement("span");
+    pr.className = "pr-badge";
+    pr.textContent = "PR";
+    meta.appendChild(pr);
+    body.appendChild(meta);
+    var box = document.createElement("div");
+    box.className = "shops";
+    var btn = document.createElement("a");
+    btn.className = "rakuten";
+    btn.href = href;
+    btn.target = "_blank";
+    btn.rel = "nofollow sponsored noopener";
+    btn.textContent = b.button || "セール会場を見る";
+    box.appendChild(btn);
+    body.appendChild(box);
+    c.appendChild(body);
+    return c;
+  }
+
   function renderMore() {
     var list = state.list;
     if (state.shown < list.length) {
       var end = Math.min(state.shown + PAGE, list.length);
       var frag = document.createDocumentFragment();
-      for (var i = state.shown; i < end; i++) frag.appendChild(card(list[i]));
+      for (var i = state.shown; i < end; i++) {
+        frag.appendChild(card(list[i]));
+        // 番号検索（1件だけ）のときは出さない
+        if (banners.length && list.length > 1 && (i + 1) % BANNER_EVERY === 0) frag.appendChild(promo((i + 1) / BANNER_EVERY - 1));
+      }
       itemsEl.appendChild(frag);
       state.shown = end;
     }
@@ -642,6 +715,7 @@
 
   buildTabs();
   load();
+  loadBanners();
 })();
 </script>
 </body>
