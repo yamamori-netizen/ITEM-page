@@ -127,6 +127,8 @@
     background: var(--accent); color: #fff; font-weight: 800; font-size: 14px;
     padding: 3px 12px; border-radius: 999px; letter-spacing: 0.03em;
   }
+  /* 旅行の都道府県（価格の代わりに番号の左へ。2026-12-06 本人要望） */
+  .area { font-size: 13px; font-weight: 700; color: var(--text); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .body { padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
   .name {
     margin: 0; font-size: 14px; font-weight: 700; line-height: 1.4;
@@ -395,6 +397,13 @@
     // 商品番号（右寄せ）。価格は表示しない（Amazon規約の比較表示対策と、取り込み時点の価格がセール中にずれるため。2026-12-05 本人決定）
     var meta = document.createElement("div");
     meta.className = "meta";
+    // 旅行は都道府県を番号の左に出す（料金は出さない。2026-12-06 本人要望）
+    if (p.area) {
+      var ar = document.createElement("span");
+      ar.className = "area";
+      ar.textContent = p.area;
+      meta.appendChild(ar);
+    }
     var badge = document.createElement("span");
     badge.className = "no-badge";
     badge.textContent = "No." + p.no;
@@ -489,7 +498,7 @@
           if (!ok) console.warn("[products.json] no か name が無い商品を飛ばしました:", p);
           else if (CATEGORIES.indexOf(p.category) === -1)
             console.warn("[products.json] カテゴリ名が一致しません（「すべて」にだけ表示されます）: No." + p.no, p.category);
-          if (ok) p._n = norm(p.name); // 検索用に正規化した商品名を先に作っておく
+          if (ok) p._n = norm(p.name + (p.area ? " " + p.area : "")); // 検索用に正規化した商品名を先に作っておく
           return ok;
         });
         var seen = {};
