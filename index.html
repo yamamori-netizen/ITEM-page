@@ -154,6 +154,8 @@
   .shops a.yahoo { background: #ff0033; }
   .shops a.amazon { background: #232f3e; }
   .shops a.own { background: var(--accent); }
+  /* バナー枠のボタンは商品ボタンと見分けがつく色に（12/7 本人「ボタンの色変えといた方がいい」） */
+  .shops a.promo-btn { background: #f2a516; color: #fff; }
   .shops a:active { opacity: 0.8; }
   .shops .tag { font-size: 10px; font-weight: 600; opacity: 0.9; margin-left: 4px; }
 
@@ -577,7 +579,7 @@
     var box = document.createElement("div");
     box.className = "shops";
     var btn = document.createElement("a");
-    btn.className = "rakuten";
+    btn.className = "promo-btn";
     btn.href = href;
     btn.target = "_blank";
     btn.rel = "nofollow sponsored noopener";
