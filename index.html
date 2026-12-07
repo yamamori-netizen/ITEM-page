@@ -123,6 +123,7 @@
     display: flex; align-items: center; justify-content: center; overflow: hidden;
   }
   .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb img.a8-img { object-fit: contain; background: #fff; }
   .thumb .noimg { color: var(--accent); font-size: 12px; font-weight: 600; opacity: 0.7; }
   /* 商品番号の行（番号は右寄せで、画像にかぶらない）。価格は表示しない（2026-12-05 本人決定） */
   .meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 28px; }
@@ -382,6 +383,11 @@
       // 楽天の画像は縮小版（400px）を使って通信量を減らす。読めなければ元の画像、それもだめなら「画像準備中」
       var small = thumbUrl(img);
       im.src = small || img;
+      // A8のバナー画像（習い事）は横長なので切らずに全体を表示。表示の計測に参照元が要るため referrer を送る
+      if (/^https:\/\/[^\/]*\.a8\.net\//.test(img)) {
+        im.referrerPolicy = "no-referrer-when-downgrade";
+        im.className = "a8-img";
+      }
       im.addEventListener("error", function () {
         if (small && im.src !== img) { im.src = img; small = ""; return; }
         if (im.parentNode) im.parentNode.removeChild(im);
