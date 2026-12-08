@@ -105,6 +105,7 @@
 
   /* ===== 商品一覧 ===== */
   .status { color: var(--muted); font-size: 12px; padding: 8px 2px 4px; min-height: 26px; }
+  .room-coll-btn { display: inline-block; margin-top: 6px; padding: 7px 14px; border-radius: 999px; background: #f2a516; color: #fff; font-weight: 700; font-size: 13px; text-decoration: none; }
   .items { display: grid; gap: 10px; padding-bottom: 32px; }
   .items.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 560px) { .items.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -250,7 +251,7 @@
 (function () {
   "use strict";
 
-  // カテゴリは8種類で固定（表記・順番もこのまま）
+  // カテゴリは9種類で固定（表記・順番もこのまま）。「珍出品」は本人12/8依頼（びっくり価格・変わった出品）
   var CATEGORIES = [
     "知育・療育",
     "おもちゃ・工作",
@@ -259,9 +260,12 @@
     "食べもの",
     "家具・暮らし",
     "旅行",
-    "習い事"
+    "習い事",
+    "珍出品"
   ];
   var ALL = "すべて";
+  // 楽天ROOM「珍アイテム」コレクション（12/8作成）
+  var ROOM_CHIN_COLLECTION = "https://room.rakuten.co.jp/room_e095091a4b/collection/1800012977029151";
 
   var state = {
     products: [],
@@ -516,6 +520,17 @@
       statusEl.textContent = "「" + state.query.trim() + "」の検索結果：" + list.length + "件";
     } else {
       statusEl.textContent = state.category + "：" + list.length + "件";
+    }
+    // 「珍出品」タブでは楽天ROOMの「珍アイテム」コレクションへのボタンも出す（本人12/8依頼）
+    if (num === null && !q && state.category === "珍出品") {
+      var cl = document.createElement("a");
+      cl.className = "room-coll-btn";
+      cl.href = ROOM_CHIN_COLLECTION;
+      cl.target = "_blank";
+      cl.rel = "noopener";
+      cl.textContent = "楽天ROOMの「珍アイテム」コレクションも見る";
+      statusEl.appendChild(document.createElement("br"));
+      statusEl.appendChild(cl);
     }
   }
 
