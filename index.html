@@ -178,6 +178,30 @@
 
   footer { text-align: center; color: var(--muted); font-size: 11px; padding: 8px 12px 28px; }
 </style>
+<!-- Google アナリティクス（GA4）: アクセス数と、商品ボタン・SNS・バナーのクリックを計測（2026-12-08 本人依頼） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X958NDYGHH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X958NDYGHH');
+  // 外部リンクのクリックをイベント shop_click として送る（どのショップ・どの商品か）
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || !/^https?:/i.test(a.href) || a.hostname === location.hostname) return;
+    var card = a.closest('.card');
+    var nm = card ? card.querySelector('.name') : null;
+    var area = a.closest('.shops') ? 'item' : (a.closest('header') ? 'sns' : 'other');
+    var shop = a.classList.contains('promo-btn') ? 'banner' : (a.className || area);
+    gtag('event', 'shop_click', {
+      shop: String(shop).split(' ')[0],
+      link_area: area,
+      item_no: card && /^no-\d+$/.test(card.id) ? card.id.slice(3) : '',
+      item_name: nm ? nm.textContent.slice(0, 90) : (a.getAttribute('aria-label') || a.textContent || '').trim().slice(0, 90),
+      link_domain: a.hostname
+    });
+  }, true);
+</script>
 </head>
 <body>
 
@@ -220,7 +244,7 @@
   <button type="button" class="more" id="moreBtn">もっと見る</button>
 </main>
 
-<footer>※ 当ページはアフィリエイトリンクを含みます。価格や在庫は各ショップのページでご確認ください。<br>Amazonのアソシエイトとして、たんちゃんのおすすめは適格販売により収入を得ています。</footer>
+<footer>※ 当ページはアフィリエイトリンクを含みます。価格や在庫は各ショップのページでご確認ください。<br>Amazonのアソシエイトとして、たんちゃんのおすすめは適格販売により収入を得ています。<br>当サイトはアクセス解析のため Google アナリティクス（Cookie を使用）を利用しています。</footer>
 
 <script>
 (function () {
