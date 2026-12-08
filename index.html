@@ -251,7 +251,7 @@
 (function () {
   "use strict";
 
-  // カテゴリは9種類で固定（表記・順番もこのまま）。「珍出品」は本人12/8依頼（びっくり価格・変わった出品）
+  // カテゴリは9種類で固定（表記・順番もこのまま）。「珍アイテム」は本人12/8依頼（びっくり価格・変わった出品）
   var CATEGORIES = [
     "知育・療育",
     "おもちゃ・工作",
@@ -261,7 +261,7 @@
     "家具・暮らし",
     "旅行",
     "習い事",
-    "珍出品"
+    "珍アイテム"
   ];
   var ALL = "すべて";
   // 楽天ROOM「珍アイテム」コレクション（12/8作成）
@@ -521,8 +521,8 @@
     } else {
       statusEl.textContent = state.category + "：" + list.length + "件";
     }
-    // 「珍出品」タブでは楽天ROOMの「珍アイテム」コレクションへのボタンも出す（本人12/8依頼）
-    if (num === null && !q && state.category === "珍出品") {
+    // 「珍アイテム」タブでは楽天ROOMの「珍アイテム」コレクションへのボタンも出す（本人12/8依頼）
+    if (num === null && !q && state.category === "珍アイテム") {
       var cl = document.createElement("a");
       cl.className = "room-coll-btn";
       cl.href = ROOM_CHIN_COLLECTION;
