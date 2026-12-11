@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>泊まった宿｜たんちゃんのおすすめ</title>
+<meta name="description" content="たんちゃんが実際に泊まった旅館・ホテルの紹介ページです。">
+<meta name="theme-color" content="#fff8f1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="canonical" href="https://shop.maple-me.com/stay.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="たんちゃんのおすすめ">
+<meta property="og:title" content="泊まった宿｜たんちゃんのおすすめ">
+<meta property="og:description" content="たんちゃんが実際に泊まった旅館・ホテルの紹介ページです。">
+<meta property="og:url" content="https://shop.maple-me.com/stay.html">
+<meta property="og:image" content="https://shop.maple-me.com/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="泊まった宿｜たんちゃんのおすすめ">
+<meta name="twitter:description" content="たんちゃんが実際に泊まった旅館・ホテルの紹介ページです。">
+<meta name="twitter:image" content="https://shop.maple-me.com/ogp.png">
+<style>
+  /* 色・角丸・影は商品ページ（index.html）と同じ */
+  :root {
+    --bg: #fff8f1;
+    --card: #ffffff;
+    --accent: #e8573d;
+    --accent-soft: #fde7df;
+    --text: #3b2f2a;
+    --muted: #8a7a72;
+    --line: #f1e3d8;
+    --radius: 16px;
+    --shadow: 0 2px 10px rgba(120, 70, 40, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 12px; }
+
+  /* ===== ヘッダー ===== */
+  .profile { position: relative; text-align: center; padding-top: 16px; padding-bottom: 8px; }
+  .profile h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: 0.05em; }
+  .profile .sub { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
+  .profile .pr-note { margin: 0; font-size: 12px; color: #666; }
+
+  /* ===== メニュー（≡）商品ページと共通 ===== */
+  .menu-btn {
+    position: absolute; top: 12px; right: 12px;
+    width: 42px; height: 42px; border-radius: 50%; padding: 0; cursor: pointer;
+    background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+    color: var(--text); font-size: 20px; line-height: 1;
+  }
+  .menu-btn[aria-expanded="true"] { background: var(--accent-soft); }
+  .menu-panel {
+    position: absolute; top: 60px; right: 12px; z-index: 30; min-width: 190px; text-align: left;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(120,70,40,.18);
+    padding: 6px;
+  }
+  .menu-panel a { display: block; padding: 10px 12px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 700; }
+  .menu-panel a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+  .menu-panel a:active { background: var(--accent-soft); }
+
+  /* ===== 県の絞り込み ===== */
+  .cats { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .cats-inner {
+    display: flex; gap: 6px; overflow-x: auto; white-space: nowrap;
+    padding: 8px 12px; max-width: 720px; margin: 0 auto;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .cats-inner::-webkit-scrollbar { display: none; }
+  .cats button {
+    flex: 0 0 auto; height: 34px; padding: 0 14px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+    color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .cats button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ===== 宿カード ===== */
+  .status { color: var(--muted); font-size: 12px; padding: 8px 2px 4px; min-height: 26px; }
+  .stays { display: grid; gap: 14px; padding-bottom: 32px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .stays { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .stay { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+  .photos { position: relative; aspect-ratio: 4 / 3; background: var(--accent-soft); overflow: hidden; }
+  .photos .track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .photos .track::-webkit-scrollbar { display: none; }
+  .photos img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; display: block; }
+  .photos .count { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .photos .noimg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 13px; font-weight: 700; opacity: .7; }
+  .stay .body { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .stay .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+  .stay .area { font-weight: 800; color: #fff; background: var(--accent); padding: 2px 10px; border-radius: 999px; }
+  .stay .type { font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; }
+  .stay .visited { color: var(--muted); }
+  .stay .name { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.4; word-break: break-word; }
+  .stay .points { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .stay .points li { font-size: 12px; font-weight: 700; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+  .stay .comment { margin: 0; font-size: 14px; background: var(--bg); border-radius: 12px; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; }
+  .stay .comment::before { content: "たんちゃんの感想"; display: block; font-size: 11px; font-weight: 800; color: var(--accent); margin-bottom: 2px; }
+  .shops { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .shops a {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 40px; padding: 4px 6px; border-radius: 12px;
+    text-decoration: none; font-weight: 700; font-size: 12px; line-height: 1.25; color: #fff;
+  }
+  .shops a.rakuten { background: #bf0000; }
+  .shops a.yahoo { background: #ff0033; }
+  .shops a.own { background: var(--accent); }
+  .shops a:active { opacity: 0.8; }
+
+  .empty { text-align: center; padding: 40px 16px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); color: var(--muted); }
+  .empty strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 4px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 11px; padding: 8px 12px 28px; }
+</style>
+<!-- Google アナリティクス（GA4）: 商品ページと同じ測定ID。宿ページのリンククリックも shop_click で送る -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X958NDYGHH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X958NDYGHH');
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || !/^https?:/i.test(a.href) || a.hostname === location.hostname) return;
+    var card = a.closest('.stay');
+    var nm = card ? card.querySelector('.name') : null;
+    gtag('event', 'shop_click', {
+      shop: String(a.className || 'other').split(' ')[0],
+      link_area: 'stay',
+      item_no: card ? card.id : '',
+      item_name: nm ? nm.textContent.slice(0, 90) : (a.textContent || '').trim().slice(0, 90),
+      link_domain: a.hostname
+    });
+  }, true);
+</script>
+</head>
+<body>
+
+<header class="wrap profile">
+  <button type="button" class="menu-btn" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="menuPanel">≡</button>
+  <nav class="menu-panel" id="menuPanel" aria-label="メニュー" hidden>
+    <a href="/">おすすめ商品</a>
+    <a href="/stay.html" aria-current="page">泊まった宿</a>
+  </nav>
+  <h1>たんちゃんが泊まった宿</h1>
+  <p class="sub">実際に行って良かった旅館・ホテルをまとめています</p>
+  <p class="pr-note">PR｜このページは広告（アフィリエイト）を含みます</p>
+</header>
+
+<div class="cats">
+  <div class="cats-inner" id="cats" role="tablist" aria-label="都道府県"></div>
+</div>
+
+<main class="wrap">
+  <div class="status" id="status" aria-live="polite">読み込み中…</div>
+  <div class="stays" id="stays"></div>
+</main>
+
+<footer>※ 当ページはアフィリエイトリンクを含みます。料金や空室は各予約サイトでご確認ください。<br>当サイトはアクセス解析のため Google アナリティクス（Cookie を使用）を利用しています。</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---- メニュー（≡） ----
+  var menuBtn = $("menuBtn"), menuPanel = $("menuPanel");
+  menuBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var open = menuPanel.hidden;
+    menuPanel.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", function (e) {
+    if (!menuPanel.hidden && !menuPanel.contains(e.target)) {
+      menuPanel.hidden = true;
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // ---- 宿データ（stays.json） ----
+  // 1件の形: { id, name, type, area, visited, photos:[画像URL], points:[良かったところ], comment, links:{rakuten, yahoo, own} }
+  var ALL = "すべて";
+  var stays = [], current = ALL;
+
+  function safeUrl(u) {
+    if (!u || typeof u !== "string") return "";
+    return /^https?:\/\//i.test(u) || u.charAt(0) === "/" ? u : "";
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function card(s) {
+    var c = el("article", "stay");
+    if (s.id) c.id = String(s.id);
+
+    var ph = el("div", "photos");
+    var photos = (s.photos || []).map(safeUrl).filter(Boolean);
+    if (photos.length) {
+      var tr = el("div", "track");
+      photos.forEach(function (u, i) {
+        var img = new Image();
+        img.src = u; img.alt = (s.name || "") + " の写真" + (photos.length > 1 ? (i + 1) : "");
+        img.loading = "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
+        tr.appendChild(img);
+      });
+      ph.appendChild(tr);
+      if (photos.length > 1) {
+        var cnt = el("span", "count", "1 / " + photos.length);
+        ph.appendChild(cnt);
+        tr.addEventListener("scroll", function () {
+          var i = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+          cnt.textContent = (i + 1) + " / " + photos.length;
+        }, { passive: true });
+      }
+    } else {
+      ph.appendChild(el("div", "noimg", "写真準備中"));
+    }
+    c.appendChild(ph);
+
+    var b = el("div", "body");
+    var m = el("div", "meta");
+    if (s.area) m.appendChild(el("span", "area", s.area));
+    if (s.type) m.appendChild(el("span", "type", s.type));
+    if (s.visited) m.appendChild(el("span", "visited", s.visited + "に宿泊"));
+    b.appendChild(m);
+    b.appendChild(el("h2", "name", s.name || ""));
+    if (s.points && s.points.length) {
+      var ul = el("ul", "points");
+      s.points.forEach(function (p) { ul.appendChild(el("li", "", p)); });
+      b.appendChild(ul);
+    }
+    if (s.comment) b.appendChild(el("p", "comment", s.comment));
+
+    var links = s.links || {};
+    var defs = [];
+    if (safeUrl(links.rakuten)) defs.push({ cls: "rakuten", url: links.rakuten, label: "楽天トラベルで見る" });
+    if (safeUrl(links.yahoo)) defs.push({ cls: "yahoo", url: links.yahoo, label: "Yahoo!トラベルで見る" });
+    if (safeUrl(links.own)) defs.push({ cls: "own", url: links.own, label: "公式サイトを見る" });
+    if (defs.length) {
+      var sh = el("div", "shops");
+      defs.forEach(function (d) {
+        var a = el("a", d.cls, d.label);
+        a.href = d.url; a.target = "_blank"; a.rel = "noopener sponsored";
+        sh.appendChild(a);
+      });
+      b.appendChild(sh);
+    }
+    c.appendChild(b);
+    return c;
+  }
+
+  function render() {
+    var box = $("stays");
+    box.innerHTML = "";
+    var list = stays.filter(function (s) { return current === ALL || s.area === current; });
+    $("status").textContent = list.length + "件の宿";
+    if (!list.length) {
+      var e = el("div", "empty");
+      e.appendChild(el("strong", "", "ただいま準備中です"));
+      e.appendChild(document.createTextNode("泊まった宿を順番に追加していきます。"));
+      box.appendChild(e);
+      return;
+    }
+    list.forEach(function (s) { box.appendChild(card(s)); });
+  }
+
+  function buildTabs() {
+    var cats = $("cats");
+    cats.innerHTML = "";
+    var areas = [];
+    stays.forEach(function (s) { if (s.area && areas.indexOf(s.area) === -1) areas.push(s.area); });
+    if (areas.length < 2) { cats.parentNode.style.display = "none"; return; }
+    [ALL].concat(areas).forEach(function (name) {
+      var b = el("button", "", name);
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", name === current ? "true" : "false");
+      b.addEventListener("click", function () {
+        current = name;
+        Array.prototype.forEach.call(cats.children, function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+        render();
+      });
+      cats.appendChild(b);
+    });
+  }
+
+  fetch("stays.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) { stays = Array.isArray(data) ? data : []; })
+    .catch(function () { stays = []; })
+    .then(function () { buildTabs(); render(); });
+})();
+</script>
+</body>
+</html>
