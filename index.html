@@ -56,15 +56,19 @@
   .profile .pr-note { margin: 0 0 10px; font-size: 12px; color: #666; }
   /* ===== メニュー（≡）泊まった宿ページへ（12/11 本人依頼） ===== */
   .profile { position: relative; }
+  /* メニューは表示切替の☰と見分けがつくよう「メニュー」の文字付き（12/12 本人指摘） */
   .menu-btn {
-    position: absolute; top: 12px; right: 12px;
-    width: 42px; height: 42px; border-radius: 50%; padding: 0; cursor: pointer;
-    background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
-    color: var(--text); font-size: 20px; line-height: 1;
+    position: absolute; top: 6px; right: 10px;
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    width: 50px; height: 44px; border-radius: 14px; padding: 0; cursor: pointer;
+    background: var(--accent-soft); border: 1px solid #f6cfc2; box-shadow: var(--shadow);
+    color: var(--accent); line-height: 1;
   }
-  .menu-btn[aria-expanded="true"] { background: var(--accent-soft); }
+  .menu-btn .mi { font-size: 18px; font-weight: 800; }
+  .menu-btn .ml { font-size: 10px; font-weight: 800; letter-spacing: 0.02em; }
+  .menu-btn[aria-expanded="true"] { background: var(--accent); color: #fff; }
   .menu-panel {
-    position: absolute; top: 60px; right: 12px; z-index: 30; min-width: 190px; text-align: left;
+    position: absolute; top: 56px; right: 10px; z-index: 30; min-width: 190px; text-align: left;
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(120,70,40,.18);
     padding: 6px;
   }
@@ -242,7 +246,7 @@
 <body>
 
 <header class="wrap profile">
-  <button type="button" class="menu-btn" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="menuPanel">≡</button>
+  <button type="button" class="menu-btn" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="menuPanel"><span class="mi" aria-hidden="true">≡</span><span class="ml">メニュー</span></button>
   <nav class="menu-panel" id="menuPanel" aria-label="メニュー" hidden>
     <a href="/" aria-current="page">おすすめ商品</a>
     <a href="/stay.html">泊まった宿</a>
