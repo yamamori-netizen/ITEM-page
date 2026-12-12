@@ -218,7 +218,15 @@
       photos.forEach(function (u, i) {
         var img = new Image();
         img.src = u; img.alt = (s.name || "") + " の写真" + (photos.length > 1 ? (i + 1) : "");
-        img.loading = "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
+        img.loading = i < 2 ? "eager" : "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
+        // 読み込めない写真（予約サイト側で消えた等）は外して枚数を数え直す
+        img.onerror = function () {
+          if (img.parentNode) img.parentNode.removeChild(img);
+          var n = tr.children.length;
+          var ce = ph.querySelector(".count");
+          if (ce) { if (n > 1) ce.textContent = "1 / " + n; else ce.remove(); }
+          if (!n) ph.appendChild(el("div", "noimg", "写真準備中"));
+        };
         tr.appendChild(img);
       });
       ph.appendChild(tr);
@@ -227,7 +235,7 @@
         ph.appendChild(cnt);
         tr.addEventListener("scroll", function () {
           var i = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
-          cnt.textContent = (i + 1) + " / " + photos.length;
+          cnt.textContent = (i + 1) + " / " + tr.children.length;
         }, { passive: true });
       }
     } else {
