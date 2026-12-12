@@ -54,6 +54,23 @@
   .profile { text-align: center; padding-top: 16px; padding-bottom: 8px; }
   .profile h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: 0.05em; }
   .profile .pr-note { margin: 0 0 10px; font-size: 12px; color: #666; }
+  /* ===== メニュー（≡）泊まった宿ページへ（12/11 本人依頼） ===== */
+  .profile { position: relative; }
+  .menu-btn {
+    position: absolute; top: 12px; right: 12px;
+    width: 42px; height: 42px; border-radius: 50%; padding: 0; cursor: pointer;
+    background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+    color: var(--text); font-size: 20px; line-height: 1;
+  }
+  .menu-btn[aria-expanded="true"] { background: var(--accent-soft); }
+  .menu-panel {
+    position: absolute; top: 60px; right: 12px; z-index: 30; min-width: 190px; text-align: left;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(120,70,40,.18);
+    padding: 6px;
+  }
+  .menu-panel a { display: block; padding: 10px 12px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 700; }
+  .menu-panel a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+  .menu-panel a:active { background: var(--accent-soft); }
   .sns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .sns a {
     display: inline-flex; align-items: center; justify-content: center;
@@ -225,6 +242,11 @@
 <body>
 
 <header class="wrap profile">
+  <button type="button" class="menu-btn" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="menuPanel">≡</button>
+  <nav class="menu-panel" id="menuPanel" aria-label="メニュー" hidden>
+    <a href="/" aria-current="page">おすすめ商品</a>
+    <a href="/stay.html">泊まった宿</a>
+  </nav>
   <h1>たんちゃん</h1>
   <p class="pr-note">PR｜このページは広告（アフィリエイト）を含みます</p>
   <nav class="sns" aria-label="SNS">
@@ -268,6 +290,21 @@
 <script>
 (function () {
   "use strict";
+
+  // ---- メニュー（≡）泊まった宿ページへ ----
+  (function () {
+    var mb = document.getElementById("menuBtn"), mp = document.getElementById("menuPanel");
+    if (!mb || !mp) return;
+    mb.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = mp.hidden;
+      mp.hidden = !open;
+      mb.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) {
+      if (!mp.hidden && !mp.contains(e.target)) { mp.hidden = true; mb.setAttribute("aria-expanded", "false"); }
+    });
+  })();
 
   // カテゴリは9種類で固定（表記・順番もこのまま）。「珍アイテム」は本人12/8依頼（びっくり価格・変わった出品）
   var CATEGORIES = [
