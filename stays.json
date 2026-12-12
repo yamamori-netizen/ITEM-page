@@ -1,13 +1,23 @@
 [
   {
-    "id": "stay-sample",
-    "name": "（見本）〇〇温泉 △△旅館",
+    "id": "stay-suehiro",
+    "name": "西浦温泉 天空海遊の宿 末広",
     "type": "旅館",
-    "area": "栃木県",
-    "visited": "2025年8月",
-    "photos": [],
-    "points": ["子連れ歓迎", "部屋食", "貸切風呂"],
-    "comment": "ここに感想が入ります。",
-    "links": {}
+    "area": "愛知県",
+    "visited": "",
+    "photos": [
+      "/stay/suehiro-1.jpg",
+      "/stay/suehiro-2.jpg",
+      "https://trvimg.r10s.jp/share/HOTEL/7121/7121.jpg"
+    ],
+    "points": [
+      "オーシャンビューのテラス",
+      "客室露天風呂",
+      "子連れOK"
+    ],
+    "comment": "",
+    "links": {
+      "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5a1530c7.d364c359.5a1530c8.9ea528b6/_RTLink162732?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F7121%2F&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9"
+    }
   }
 ]
