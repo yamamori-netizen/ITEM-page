@@ -249,6 +249,7 @@
   <button type="button" class="menu-btn" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="menuPanel"><span class="mi" aria-hidden="true">≡</span><span class="ml">メニュー</span></button>
   <nav class="menu-panel" id="menuPanel" aria-label="メニュー" hidden>
     <a href="/" aria-current="page">おすすめ商品</a>
+    <a href="/travel.html">旅行・習い事</a>
     <a href="/stay.html">泊まった宿</a>
   </nav>
   <h1>たんちゃん</h1>
@@ -312,7 +313,14 @@
 
   // カテゴリは11種類で固定（表記・順番もこのまま）。「珍アイテム」は本人12/8依頼（びっくり価格・変わった出品）
   // 「ギフト」「ファッション・美容」は本人12/14依頼（12/14の高料率投稿でROOMに同名コレクションを作成）
-  var CATEGORIES = [
+  // ページごとの設定（travel.html は window.SITE で上書き）。2026-12-18 本人決定:
+  // トップ（index.html）はSNSで紹介すると決めた厳選品と、ROOMの #オリジナル写真・#買ってよかった 付きだけ。
+  // 番号はこの掲載リスト専用（ROOMやスプシ「商品リスト」の no とは別）。新しい番号ほど上に出す。
+  var SITE = window.SITE || {};
+  var DATA_URL = SITE.data || "products.json";
+  var SHOW_NO = SITE.showNo !== false;
+  var NEWEST_FIRST = SITE.newestFirst !== false;
+  var CATEGORIES = SITE.categories || [
     "知育・療育",
     "おもちゃ・工作",
     "子ども用品",
@@ -355,7 +363,10 @@
   // ---- カテゴリタブ ----
   function buildTabs() {
     catsEl.innerHTML = "";
-    [ALL].concat(CATEGORIES).forEach(function (name) {
+    // 商品が1件もないカテゴリのタブは出さない（厳選品は件数が少ないため）
+    var used = {};
+    state.products.forEach(function (p) { used[p.category] = true; });
+    [ALL].concat(CATEGORIES.filter(function (c) { return used[c]; })).forEach(function (name) {
       var b = document.createElement("button");
       b.type = "button";
       b.setAttribute("role", "tab");
@@ -505,11 +516,13 @@
       ar.textContent = p.area;
       meta.appendChild(ar);
     }
-    var badge = document.createElement("span");
-    badge.className = "no-badge";
-    badge.textContent = "No." + p.no;
-    meta.appendChild(badge);
-    body.appendChild(meta);
+    if (SHOW_NO) {
+      var badge = document.createElement("span");
+      badge.className = "no-badge";
+      badge.textContent = "No." + p.no;
+      meta.appendChild(badge);
+    }
+    if (meta.firstChild) body.appendChild(meta);
 
     if (p.comment) {
       var cm = document.createElement("p");
@@ -586,7 +599,7 @@
 
   // ---- データの読み込み（キャッシュを避ける） ----
   function load() {
-    var url = "products.json?v=" + Date.now();
+    var url = DATA_URL + "?v=" + Date.now();
     fetch(url, { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -602,11 +615,13 @@
           if (ok) p._n = norm(p.name + (p.area ? " " + p.area : "")); // 検索用に正規化した商品名を先に作っておく
           return ok;
         });
+        if (NEWEST_FIRST) state.products.sort(function (a, b) { return b.no - a.no; });
         var seen = {};
         state.products.forEach(function (p) {
           if (seen[p.no]) console.warn("[products.json] 商品番号が重複しています: No." + p.no);
           seen[p.no] = true;
         });
+        buildTabs();
         applyHash();
         render();
       })
