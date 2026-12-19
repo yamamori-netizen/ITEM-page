@@ -638,23 +638,27 @@
   // ---- セールのバナー（banners.json。商品カード1枚分の大きさで、商品47件ごとに1つ差し込む。無ければ何もしない） ----
   var BANNER_EVERY = 47; // 商品47件ごと＝48枠目にバナー（12/7 本人「挟み込みが多い」→カードで47件ごとを選択）
   var banners = [];
+  var topBanners = []; // "top": true のバナーは「すべて」の一番上に固定で出す（期間限定の大型セール用。2026-12-19 楽天大感謝祭）
+  function bannerImg(u) { return (typeof u === "string" && /^\/[^\/]/.test(u)) ? u : safeUrl(u); }
   function loadBanners() {
     fetch("banners.json?v=" + Date.now(), { cache: "no-store" })
       .then(function (res) { return res.ok ? res.json() : []; })
       .then(function (data) {
         var today = new Date();
-        banners = (Array.isArray(data) ? data : []).filter(function (b) {
-          if (!b || !safeUrl(b.href) || !safeUrl(b.img)) return false;
+        var all = (Array.isArray(data) ? data : []).filter(function (b) {
+          if (!b || !safeUrl(b.href) || !bannerImg(b.img)) return false;
           if (b.start && today < new Date(b.start + "T00:00:00+09:00")) return false;
           if (b.end && today > new Date(b.end + "T23:59:59+09:00")) return false;
           return true;
         });
-        if (banners.length && state.products.length) render();
+        topBanners = all.filter(function (b) { return b.top; });
+        banners = all.filter(function (b) { return !b.top; });
+        if ((banners.length || topBanners.length) && state.products.length) render();
       })
       .catch(function () { banners = []; });
   }
-  function promo(k) {
-    var b = banners[k % banners.length];
+  function promo(k, b) {
+    b = b || banners[k % banners.length];
     var href = safeUrl(b.href);
     // 商品カードと同じ形（画像＋文字＋ボタン）で1枠ぶん
     var c = document.createElement("article");
@@ -666,7 +670,7 @@
     th.rel = "nofollow sponsored noopener";
     var im = document.createElement("img");
     im.className = "promo-img";
-    im.src = safeUrl(b.img);
+    im.src = bannerImg(b.img);
     im.alt = b.alt || "セール情報";
     im.loading = "lazy";
     im.referrerPolicy = "no-referrer-when-downgrade";
@@ -710,6 +714,9 @@
 
   function renderMore() {
     var list = state.list;
+    if (state.shown === 0 && list.length > 1 && topBanners.length) {
+      topBanners.forEach(function (b) { itemsEl.appendChild(promo(0, b)); });
+    }
     if (state.shown < list.length) {
       var end = Math.min(state.shown + PAGE, list.length);
       var frag = document.createDocumentFragment();
