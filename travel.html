@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>旅行・習い事｜たんちゃんのおすすめ</title>
+<meta name="description" content="たんちゃんが実際に使って良かったもの・おすすめをまとめたページです。">
+<meta name="theme-color" content="#fff8f1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="canonical" href="https://shop.maple-me.com/travel.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="たんちゃんのおすすめ">
+<meta property="og:title" content="旅行・習い事｜たんちゃんのおすすめ">
+<meta property="og:description" content="たんちゃんが実際に使って良かったもの・おすすめをまとめたページです。楽天・Yahoo!・Amazon・旅行・習い事まで番号で探せます。">
+<meta property="og:url" content="https://shop.maple-me.com/travel.html">
+<meta property="og:image" content="https://shop.maple-me.com/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="たんちゃんのおすすめ｜紹介したものの置き場所">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="たんちゃんのおすすめ">
+<meta name="twitter:description" content="たんちゃんが実際に使って良かったもの・おすすめをまとめたページです。">
+<meta name="twitter:image" content="https://shop.maple-me.com/ogp.png">
+<style>
+  :root {
+    --bg: #fff8f1;
+    --card: #ffffff;
+    --accent: #e8573d;
+    --accent-soft: #fde7df;
+    --text: #3b2f2a;
+    --muted: #8a7a72;
+    --line: #f1e3d8;
+    --radius: 16px;
+    --shadow: 0 2px 10px rgba(120, 70, 40, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 12px; }
+
+  /* ===== ヘッダー（固定しない） ===== */
+  .profile { text-align: center; padding-top: 16px; padding-bottom: 8px; }
+  .profile h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: 0.05em; }
+  .profile .pr-note { margin: 0 0 10px; font-size: 12px; color: #666; }
+  /* ===== メニュー（≡）泊まった宿ページへ（12/11 本人依頼） ===== */
+  .profile { position: relative; }
+  /* メニューは表示切替の☰と見分けがつくよう「メニュー」の文字付き（12/12 本人指摘） */
+  .menu-btn {
+    position: absolute; top: 6px; right: 10px;
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    width: 50px; height: 44px; border-radius: 14px; padding: 0; cursor: pointer;
+    background: var(--accent-soft); border: 1px solid #f6cfc2; box-shadow: var(--shadow);
+    color: var(--accent); line-height: 1;
+  }
+  .menu-btn .mi { font-size: 18px; font-weight: 800; }
+  .menu-btn .ml { font-size: 10px; font-weight: 800; letter-spacing: 0.02em; }
+  .menu-btn[aria-expanded="true"] { background: var(--accent); color: #fff; }
+  .menu-panel {
+    position: absolute; top: 56px; right: 10px; z-index: 30; min-width: 190px; text-align: left;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(120,70,40,.18);
+    padding: 6px;
+  }
+  .menu-panel a { display: block; padding: 10px 12px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 700; }
+  .menu-panel a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+  .menu-panel a:active { background: var(--accent-soft); }
+  .sns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .sns a {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+    text-decoration: none; color: var(--text);
+  }
+  .sns a svg { width: 22px; height: 22px; fill: currentColor; }
+  .sns a.ig { color: #d62976; }
+  .sns a.room { color: #bf0000; }
+  .sns button.yahoo {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%; padding: 0; cursor: pointer;
+    background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+    color: #ff0033; font: 900 16px/1 Arial, Helvetica, sans-serif; letter-spacing: -0.5px;
+  }
+  .sns button.yahoo[aria-expanded="true"] { background: #fff0f3; }
+  .ypanel { margin: 10px auto 0; max-width: 520px; background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px 12px 12px; }
+  .ypanel-title { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: #ff0033; }
+  .ypanel-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .ypanel-links a { display: inline-flex; align-items: center; min-height: 34px; padding: 4px 12px;
+    border-radius: 999px; border: 1px solid #ffc2cf; background: #fff7f9; text-decoration: none;
+    font-size: 13px; font-weight: 600; }
+  .sns a:active { background: var(--accent-soft); }
+
+  /* ===== 検索・表示切替（固定しない） ===== */
+  .tools { display: flex; gap: 8px; align-items: center; padding-top: 8px; padding-bottom: 8px; }
+  .search { flex: 1; position: relative; }
+  .search input {
+    width: 100%; height: 42px; padding: 0 36px 0 14px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+    font-size: 16px; /* 16px未満だとiPhoneで勝手にズームする */
+    color: var(--text); outline: none;
+  }
+  .search input:focus { border-color: var(--accent); }
+  .search .clear {
+    position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    width: 34px; height: 34px; border: 0; background: none; color: var(--muted);
+    font-size: 18px; cursor: pointer; display: none;
+  }
+  .search.has-value .clear { display: block; }
+  .view-toggle { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .view-toggle button {
+    width: 40px; height: 36px; border: 0; border-radius: 999px; background: none;
+    color: var(--muted); font-size: 16px; cursor: pointer;
+  }
+  .view-toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+  /* ===== カテゴリバー（これだけ固定） ===== */
+  .cats {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .cats-inner {
+    display: flex; gap: 6px; overflow-x: auto; white-space: nowrap;
+    padding: 8px 12px; max-width: 720px; margin: 0 auto;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .cats-inner::-webkit-scrollbar { display: none; }
+  .cats button {
+    flex: 0 0 auto; height: 34px; padding: 0 14px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+    color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .cats button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ===== 商品一覧 ===== */
+  .status { color: var(--muted); font-size: 12px; padding: 8px 2px 4px; min-height: 26px; }
+  .items { display: grid; gap: 10px; padding-bottom: 32px; }
+  .items.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 560px) { .items.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .items.list { grid-template-columns: 1fr; }
+  /* セールのバナー（一覧の途中に商品カード1枚分の大きさで差し込む。2026-12-06 本人要望） */
+  .promo .promo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; display: block; }
+  .promo .promo-text { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.4; }
+  .promo .pr-badge { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+
+  .card {
+    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+    overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+  }
+  .thumb {
+    position: relative; aspect-ratio: 1 / 1; background: var(--accent-soft);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb img.a8-img { object-fit: contain; background: #fff; }
+  .thumb .noimg { color: var(--accent); font-size: 12px; font-weight: 600; opacity: 0.7; }
+  /* 商品番号の行（番号は右寄せで、画像にかぶらない）。価格は表示しない（2026-12-05 本人決定） */
+  .meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 28px; }
+  .no-badge {
+    flex: 0 0 auto; margin-left: auto;
+    background: var(--accent); color: #fff; font-weight: 800; font-size: 14px;
+    padding: 3px 12px; border-radius: 999px; letter-spacing: 0.03em;
+  }
+  /* 旅行の都道府県（価格の代わりに番号の左へ。2026-12-06 本人要望） */
+  .area { font-size: 13px; font-weight: 700; color: var(--text); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .body { padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+  .name {
+    margin: 0; font-size: 14px; font-weight: 700; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    word-break: break-word;
+  }
+  .comment {
+    margin: 0; font-size: 12px; color: var(--text);
+    background: var(--bg); border-radius: 10px; padding: 6px 8px; word-break: break-word;
+  }
+  /* ボタンは文字12px・高さ40px（2026-12-05 本人要望で少し小さく。楽天/Yahoo/Amazon共通） */
+  .shops { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .shops a {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 40px; padding: 4px 6px; border-radius: 12px;
+    text-decoration: none; font-weight: 700; font-size: 12px; line-height: 1.25; color: #fff;
+  }
+  .shops a.rakuten { background: #bf0000; }
+  .shops a.yahoo { background: #ff0033; }
+  .shops a.amazon { background: #232f3e; }
+  .shops a.own { background: var(--accent); }
+  /* バナー枠のボタンは商品ボタンと見分けがつく色に（12/7 本人「ボタンの色変えといた方がいい」） */
+  .shops a.promo-btn { background: #f2a516; color: #fff; }
+  .shops a:active { opacity: 0.8; }
+  .shops .tag { font-size: 10px; font-weight: 600; opacity: 0.9; margin-left: 4px; }
+
+  /* 一覧表示：画像を左、情報を右 */
+  .items.list .card { flex-direction: row; }
+  .items.list .thumb { flex: 0 0 120px; width: 120px; height: 120px; aspect-ratio: auto; align-self: flex-start; margin: 10px 0 10px 10px; border-radius: 12px; }
+  .items.list .name { -webkit-line-clamp: 2; }
+
+  .empty {
+    grid-column: 1 / -1; text-align: center; padding: 40px 16px;
+    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); color: var(--muted);
+  }
+  .empty strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 4px; }
+
+  .more { display: none; margin: 0 auto 28px; min-height: 44px; padding: 0 28px;
+    border-radius: 999px; border: 1px solid var(--accent); background: var(--card);
+    color: var(--accent); font-weight: 700; font-size: 14px; cursor: pointer; }
+  .more.show { display: block; }
+
+  footer { text-align: center; color: var(--muted); font-size: 11px; padding: 8px 12px 28px; }
+</style>
+<!-- Google アナリティクス（GA4）: アクセス数と、商品ボタン・SNS・バナーのクリックを計測（2026-12-08 本人依頼） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X958NDYGHH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X958NDYGHH');
+  // 外部リンクのクリックをイベント shop_click として送る（どのショップ・どの商品か）
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || !/^https?:/i.test(a.href) || a.hostname === location.hostname) return;
+    var card = a.closest('.card');
+    var nm = card ? card.querySelector('.name') : null;
+    var area = a.closest('.shops') ? 'item' : (a.closest('header') ? 'sns' : 'other');
+    var shop = a.classList.contains('promo-btn') ? 'banner' : (a.className || area);
+    gtag('event', 'shop_click', {
+      shop: String(shop).split(' ')[0],
+      link_area: area,
+      item_no: card && /^no-\d+$/.test(card.id) ? card.id.slice(3) : '',
+      item_name: nm ? nm.textContent.slice(0, 90) : (a.getAttribute('aria-label') || a.textContent || '').trim().slice(0, 90),
+      link_domain: a.hostname
+    });
+  }, true);
+</script>
+</head>
+<body>
+
+<header class="wrap profile">
+  <button type="button" class="menu-btn" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="menuPanel"><span class="mi" aria-hidden="true">≡</span><span class="ml">メニュー</span></button>
+  <nav class="menu-panel" id="menuPanel" aria-label="メニュー" hidden>
+    <a href="/">おすすめ商品</a>
+    <a href="/travel.html" aria-current="page">旅行・習い事</a>
+    <a href="/stay.html">泊まった宿</a>
+  </nav>
+  <h1>たんちゃん</h1>
+  <p class="pr-note">PR｜このページは広告（アフィリエイト）を含みます</p>
+  <nav class="sns" aria-label="SNS">
+    <a href="https://www.threads.com/@tanchan_mana" data-ios="barcelona://user?username=tanchan_mana" data-android="intent://user?username=tanchan_mana#Intent;scheme=barcelona;package=com.instagram.barcelona;end" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a>
+    <a class="ig" href="https://www.instagram.com/memetansio" data-ios="instagram://user?username=memetansio" data-android="intent://instagram.com/_u/memetansio#Intent;scheme=https;package=com.instagram.android;end" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+    <a href="https://x.com/tanchan_mama" data-ios="twitter://user?screen_name=tanchan_mama" data-android="intent://user?screen_name=tanchan_mama#Intent;scheme=twitter;package=com.twitter.android;end" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
+    <a class="room" href="https://room.rakuten.co.jp/room_e095091a4b/items" target="_blank" rel="noopener" aria-label="楽天ROOM" title="楽天ROOM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.277 21.3L3.939 24 .722 21.3h22.555zM7.6 19.276H3.939V0h6.052a6.653 6.653 0 0 1 6.65 6.646c0 2.234-1.108 4.204-2.799 5.418l5.418 7.211h-4.585l-4.486-5.979H7.6v5.98zm0-9.64h2.392a2.992 2.992 0 0 0 2.989-2.989 2.994 2.994 0 0 0-2.989-2.986H7.6v5.975z"/></svg></a>
+    <button type="button" class="yahoo" id="yahooBtn" aria-label="Yahoo!ショッピングのリスト" title="Yahoo!ショッピング" aria-expanded="false" aria-controls="yahooPanel"><span aria-hidden="true">Y!</span></button>
+  </nav>
+  <div class="ypanel" id="yahooPanel" hidden>
+    <p class="ypanel-title">Yahoo!ショッピングのおすすめリスト</p>
+    <div class="ypanel-links" id="yahooLinks"></div>
+  </div>
+</header>
+
+<div class="wrap tools">
+  <div class="search" id="searchBox">
+    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off"
+           placeholder="宿の名前・県名・習い事で検索" aria-label="宿の名前・県名・習い事で検索">
+    <button class="clear" id="clearBtn" type="button" aria-label="検索をクリア">×</button>
+  </div>
+  <div class="view-toggle" role="group" aria-label="表示切替">
+    <button type="button" id="gridBtn" aria-pressed="true" aria-label="グリッド表示">▦</button>
+    <button type="button" id="listBtn" aria-pressed="false" aria-label="一覧表示">☰</button>
+  </div>
+</div>
+
+<div class="cats">
+  <div class="cats-inner" id="cats" role="tablist" aria-label="カテゴリ"></div>
+</div>
+
+<main class="wrap">
+  <div class="status" id="status" aria-live="polite">読み込み中…</div>
+  <div class="items grid" id="items"></div>
+  <div id="sentinel" aria-hidden="true" style="height:1px"></div>
+  <button type="button" class="more" id="moreBtn">もっと見る</button>
+</main>
+
+<footer>※ 当ページはアフィリエイトリンクを含みます。価格や在庫は各ショップのページでご確認ください。<br>Amazonのアソシエイトとして、たんちゃんのおすすめは適格販売により収入を得ています。<br>当サイトはアクセス解析のため Google アナリティクス（Cookie を使用）を利用しています。</footer>
+
+<script>
+// 旅行・習い事一覧（ROOM・ヤフショにないもの）。番号は出さない（2026-12-18）
+window.SITE = { data: "travel.json", showNo: false, newestFirst: false, categories: ["旅行", "習い事"] };
+</script>
+<script>
+(function () {
+  "use strict";
+
+  // ---- メニュー（≡）泊まった宿ページへ ----
+  (function () {
+    var mb = document.getElementById("menuBtn"), mp = document.getElementById("menuPanel");
+    if (!mb || !mp) return;
+    mb.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = mp.hidden;
+      mp.hidden = !open;
+      mb.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) {
+      if (!mp.hidden && !mp.contains(e.target)) { mp.hidden = true; mb.setAttribute("aria-expanded", "false"); }
+    });
+  })();
+
+  // カテゴリは11種類で固定（表記・順番もこのまま）。「珍アイテム」は本人12/8依頼（びっくり価格・変わった出品）
+  // 「ギフト」「ファッション・美容」は本人12/14依頼（12/14の高料率投稿でROOMに同名コレクションを作成）
+  // ページごとの設定（travel.html は window.SITE で上書き）。2026-12-18 本人決定:
+  // トップ（index.html）はSNSで紹介すると決めた厳選品と、ROOMの #オリジナル写真・#買ってよかった 付きだけ。
+  // 番号はこの掲載リスト専用（ROOMやスプシ「商品リスト」の no とは別）。新しい番号ほど上に出す。
+  var SITE = window.SITE || {};
+  var DATA_URL = SITE.data || "products.json";
+  var SHOW_NO = SITE.showNo !== false;
+  var NEWEST_FIRST = SITE.newestFirst !== false;
+  var CATEGORIES = SITE.categories || [
+    "知育・療育",
+    "おもちゃ・工作",
+    "子ども用品",
+    "キッチン・日用品",
+    "食べもの",
+    "家具・暮らし",
+    "ギフト",
+    "ファッション・美容",
+    "旅行",
+    "習い事",
+    "珍アイテム"
+  ];
+  var ALL = "すべて";
+  // 楽天ROOM「珍アイテム」コレクション（12/8作成）
+
+  var state = {
+    products: [],
+    category: ALL,
+    query: "",
+    view: "grid",
+    list: [],   // 今の条件で絞り込んだ商品
+    shown: 0    // そのうち画面に描いた件数
+  };
+
+  // 商品が多くても軽く動くよう、最初は PAGE 件だけ描き、スクロールで続きを足す
+  var PAGE = 30;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var itemsEl = $("items");
+  var statusEl = $("status");
+  var catsEl = $("cats");
+  var qEl = $("q");
+
+  // ---- 表示切替の記憶 ----
+  try {
+    var savedView = localStorage.getItem("view");
+    if (savedView === "list" || savedView === "grid") state.view = savedView;
+  } catch (e) {}
+
+  // ---- カテゴリタブ ----
+  function buildTabs() {
+    catsEl.innerHTML = "";
+    // 商品が1件もないカテゴリのタブは出さない（厳選品は件数が少ないため）
+    var used = {};
+    state.products.forEach(function (p) { used[p.category] = true; });
+    [ALL].concat(CATEGORIES.filter(function (c) { return used[c]; })).forEach(function (name) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.textContent = name;
+      b.setAttribute("aria-selected", name === state.category ? "true" : "false");
+      b.addEventListener("click", function () {
+        state.category = name;
+        Array.prototype.forEach.call(catsEl.children, function (el) {
+          el.setAttribute("aria-selected", el === b ? "true" : "false");
+        });
+        b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+        render();
+      });
+      catsEl.appendChild(b);
+    });
+  }
+
+  // ---- 文字の正規化（全角→半角、大文字→小文字） ----
+  function norm(s) {
+    s = String(s == null ? "" : s);
+    if (s.normalize) s = s.normalize("NFKC");
+    return s.toLowerCase().replace(/\s+/g, " ").trim();
+  }
+
+  // 「12」「No.12」「no12」「Ｎｏ．１２」「#12」などを番号として読む
+  function parseNumberQuery(q) {
+    var m = q.match(/^(?:no\.?|№|#)?\s*(\d+)$/);
+    return m ? parseInt(m[1], 10) : null;
+  }
+
+  // ---- 安全なURLだけ使う ----
+  function safeUrl(u) {
+    if (typeof u !== "string") return "";
+    u = u.trim();
+    return /^https?:\/\//i.test(u) ? u : "";
+  }
+
+  // 旅行サイトへのリンクならボタン名を返す（アフィリンク内の飛び先URLも見る）
+  function travelLabel(u) {
+    var t = u;
+    try { t = decodeURIComponent(u); } catch (e) {}
+    if (/travel\.rakuten\.co\.jp/i.test(t)) return "楽天トラベルで見る";
+    if (/travel\.yahoo\.co\.jp/i.test(t)) return "Yahoo!トラベルで見る";
+    return "";
+  }
+
+  // 楽天の商品画像URLを縮小版のURLに変える（対象外なら空文字）
+  function thumbUrl(u) {
+    var m = u.match(/^https?:\/\/(?:t?shop\.r10s\.jp|image\.rakuten\.co\.jp)\/([^?#]+)/i);
+    if (m) return "https://thumbnail.image.rakuten.co.jp/@0_mall/" + m[1] + "?_ex=400x400";
+    if (/^https?:\/\/thumbnail\.image\.rakuten\.co\.jp\//i.test(u) && !/_ex=/.test(u))
+      return u + (u.indexOf("?") === -1 ? "?" : "&") + "_ex=400x400";
+    return "";
+  }
+
+  function isSearchUrl(u) {
+    return /shopping\.yahoo\.co\.jp\/search/i.test(u) ||
+           /amazon\.co\.jp\/s[?\/]/i.test(u) ||
+           /search\.rakuten\.co\.jp/i.test(u);
+  }
+
+  function shopButtons(links) {
+    links = links || {};
+    var defs = [];
+    var r = safeUrl(links.rakuten);
+    if (r) defs.push({ cls: "rakuten", url: r, label: travelLabel(r) || (/room\.rakuten\.co\.jp/i.test(r) ? "楽天ROOMで見る" : "楽天市場で見る") });
+    var y = safeUrl(links.yahoo);
+    if (y) defs.push({ cls: "yahoo", url: y, label: travelLabel(y) || "Yahoo!で見る" });
+    var a = safeUrl(links.amazon);
+    if (a) defs.push({ cls: "amazon", url: a, label: "Amazonで見る" });
+    var o = safeUrl(links.own);
+    // 旅行サイトならサービス名、それ以外（A8の習い事など）は「サイトを見る」
+    if (o) defs.push({ cls: "own", url: o, label: travelLabel(o) || "サイトを見る" });
+
+    var box = document.createElement("div");
+    box.className = "shops";
+    defs.forEach(function (d) {
+      var el = document.createElement("a");
+      el.className = d.cls;
+      el.href = d.url;
+      el.target = "_blank";
+      el.rel = "noopener sponsored";
+      el.appendChild(document.createTextNode(d.label));
+      if (isSearchUrl(d.url)) {
+        var t = document.createElement("span");
+        t.className = "tag";
+        t.textContent = "（検索結果）";
+        el.appendChild(t);
+      }
+      box.appendChild(el);
+    });
+    return defs.length ? box : null;
+  }
+
+  function card(p) {
+    var c = document.createElement("article");
+    c.className = "card";
+    c.id = "no-" + p.no;
+
+    // 画像（読み込めなくても枠のサイズは保つ）
+    var th = document.createElement("div");
+    th.className = "thumb";
+    var noimg = document.createElement("span");
+    noimg.className = "noimg";
+    noimg.textContent = "画像準備中";
+    var img = safeUrl(p.image);
+    var im = null;
+    if (img) {
+      im = document.createElement("img");
+      im.loading = "lazy";
+      im.decoding = "async";
+      im.alt = p.name || "";
+      im.referrerPolicy = "no-referrer";
+      // 楽天の画像は縮小版（400px）を使って通信量を減らす。読めなければ元の画像、それもだめなら「画像準備中」
+      var small = thumbUrl(img);
+      im.src = small || img;
+      // A8のバナー画像（習い事）は横長なので切らずに全体を表示。表示の計測に参照元が要るため referrer を送る
+      if (/^https:\/\/[^\/]*\.a8\.net\//.test(img)) {
+        im.referrerPolicy = "no-referrer-when-downgrade";
+        im.className = "a8-img";
+      }
+      im.addEventListener("error", function () {
+        if (small && im.src !== img) { im.src = img; small = ""; return; }
+        if (im.parentNode) im.parentNode.removeChild(im);
+      });
+    }
+    // 「画像準備中」は常に下に敷き、画像が出ればその上に重なる（読み込めなければ画像を消すだけ）
+    th.appendChild(noimg);
+    if (im) th.appendChild(im);
+    c.appendChild(th);
+
+    var body = document.createElement("div");
+    body.className = "body";
+
+    var h = document.createElement("h2");
+    h.className = "name";
+    h.textContent = p.name || "";
+    body.appendChild(h);
+
+    // 商品番号（右寄せ）。価格は表示しない（Amazon規約の比較表示対策と、取り込み時点の価格がセール中にずれるため。2026-12-05 本人決定）
+    var meta = document.createElement("div");
+    meta.className = "meta";
+    // 旅行は都道府県を番号の左に出す（料金は出さない。2026-12-06 本人要望）
+    if (p.area) {
+      var ar = document.createElement("span");
+      ar.className = "area";
+      ar.textContent = p.area;
+      meta.appendChild(ar);
+    }
+    if (SHOW_NO) {
+      var badge = document.createElement("span");
+      badge.className = "no-badge";
+      badge.textContent = "No." + p.no;
+      meta.appendChild(badge);
+    }
+    if (meta.firstChild) body.appendChild(meta);
+
+    if (p.comment) {
+      var cm = document.createElement("p");
+      cm.className = "comment";
+      cm.textContent = p.comment;
+      body.appendChild(cm);
+    }
+
+    var shops = shopButtons(p.links);
+    if (shops) body.appendChild(shops);
+
+    c.appendChild(body);
+    return c;
+  }
+
+  function emptyBox(title, text) {
+    var e = document.createElement("div");
+    e.className = "empty";
+    var s = document.createElement("strong");
+    s.textContent = title;
+    e.appendChild(s);
+    e.appendChild(document.createTextNode(text));
+    return e;
+  }
+
+  function render() {
+    itemsEl.className = "items " + state.view;
+    $("gridBtn").setAttribute("aria-pressed", state.view === "grid" ? "true" : "false");
+    $("listBtn").setAttribute("aria-pressed", state.view === "list" ? "true" : "false");
+
+    var q = norm(state.query);
+    var num = q ? parseNumberQuery(q) : null;
+    var list;
+
+    if (num !== null) {
+      // 番号検索はカテゴリに関係なく全商品から探す（「No.〇〇で探してね」の案内用）
+      list = state.products.filter(function (p) { return p.no === num; });
+      // 数字だけの入力なら、商品名にその数字を含むものも後ろに出す
+      if (!/^(?:no|№|#)/.test(q)) {
+        state.products.forEach(function (p) {
+          if (p.no !== num && p._n.indexOf(q) !== -1) list.push(p);
+        });
+      }
+    } else {
+      list = state.products.filter(function (p) {
+        if (state.category !== ALL && p.category !== state.category) return false;
+        if (q && p._n.indexOf(q) === -1) return false;
+        return true;
+      });
+    }
+
+    itemsEl.innerHTML = "";
+    if (list.length === 0) {
+      if (q) {
+        itemsEl.appendChild(emptyBox("見つかりませんでした", "商品名や番号（例：No.12）をもう一度確かめてみてください。"));
+      } else if (state.category !== ALL) {
+        itemsEl.appendChild(emptyBox("準備中です", "「" + state.category + "」の商品はただいま準備中です。もう少しお待ちください。"));
+      } else {
+        itemsEl.appendChild(emptyBox("準備中です", "商品はただいま準備中です。"));
+      }
+    }
+    state.list = list;
+    state.shown = 0;
+    renderMore();
+
+    if (num !== null) {
+      statusEl.textContent = "No." + num + " の検索結果：" + list.length + "件（全カテゴリから検索）";
+    } else if (q) {
+      statusEl.textContent = "「" + state.query.trim() + "」の検索結果：" + list.length + "件";
+    } else {
+      statusEl.textContent = state.category + "：" + list.length + "件";
+    }
+  }
+
+  // ---- データの読み込み（キャッシュを避ける） ----
+  function load() {
+    var url = DATA_URL + "?v=" + Date.now();
+    fetch(url, { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!Array.isArray(data)) throw new Error("products.json は配列にしてください");
+        state.products = data.filter(function (p) {
+          var ok = p && typeof p.no === "number" && p.name;
+          if (!ok) console.warn("[products.json] no か name が無い商品を飛ばしました:", p);
+          else if (CATEGORIES.indexOf(p.category) === -1)
+            console.warn("[products.json] カテゴリ名が一致しません（「すべて」にだけ表示されます）: No." + p.no, p.category);
+          if (ok) p._n = norm(p.name + (p.area ? " " + p.area : "")); // 検索用に正規化した商品名を先に作っておく
+          return ok;
+        });
+        if (NEWEST_FIRST) state.products.sort(function (a, b) { return b.no - a.no; });
+        var seen = {};
+        state.products.forEach(function (p) {
+          if (seen[p.no]) console.warn("[products.json] 商品番号が重複しています: No." + p.no);
+          seen[p.no] = true;
+        });
+        buildTabs();
+        applyHash();
+        render();
+      })
+      .catch(function (err) {
+        console.error(err);
+        statusEl.textContent = "";
+        itemsEl.className = "items list";
+        itemsEl.innerHTML = "";
+        itemsEl.appendChild(emptyBox("読み込めませんでした", "時間をおいてページを開き直してください。"));
+      });
+  }
+
+  // 続きを PAGE 件ずつ描く
+  // ---- セールのバナー（banners.json。商品カード1枚分の大きさで、商品47件ごとに1つ差し込む。無ければ何もしない） ----
+  var BANNER_EVERY = 47; // 商品47件ごと＝48枠目にバナー（12/7 本人「挟み込みが多い」→カードで47件ごとを選択）
+  var banners = [];
+  function loadBanners() {
+    fetch("banners.json?v=" + Date.now(), { cache: "no-store" })
+      .then(function (res) { return res.ok ? res.json() : []; })
+      .then(function (data) {
+        var today = new Date();
+        banners = (Array.isArray(data) ? data : []).filter(function (b) {
+          if (!b || !safeUrl(b.href) || !safeUrl(b.img)) return false;
+          if (b.start && today < new Date(b.start + "T00:00:00+09:00")) return false;
+          if (b.end && today > new Date(b.end + "T23:59:59+09:00")) return false;
+          return true;
+        });
+        if (banners.length && state.products.length) render();
+      })
+      .catch(function () { banners = []; });
+  }
+  function promo(k) {
+    var b = banners[k % banners.length];
+    var href = safeUrl(b.href);
+    // 商品カードと同じ形（画像＋文字＋ボタン）で1枠ぶん
+    var c = document.createElement("article");
+    c.className = "card promo";
+    var th = document.createElement("a");
+    th.className = "thumb";
+    th.href = href;
+    th.target = "_blank";
+    th.rel = "nofollow sponsored noopener";
+    var im = document.createElement("img");
+    im.className = "promo-img";
+    im.src = safeUrl(b.img);
+    im.alt = b.alt || "セール情報";
+    im.loading = "lazy";
+    im.referrerPolicy = "no-referrer-when-downgrade";
+    im.addEventListener("error", function () { if (c.parentNode) c.parentNode.removeChild(c); });
+    th.appendChild(im);
+    c.appendChild(th);
+    var body = document.createElement("div");
+    body.className = "body";
+    var t = document.createElement("p");
+    t.className = "promo-text";
+    t.textContent = b.text || "開催中のセール・キャンペーン";
+    body.appendChild(t);
+    var meta = document.createElement("div");
+    meta.className = "meta";
+    var pr = document.createElement("span");
+    pr.className = "pr-badge";
+    pr.textContent = "PR";
+    meta.appendChild(pr);
+    body.appendChild(meta);
+    var box = document.createElement("div");
+    box.className = "shops";
+    var btn = document.createElement("a");
+    btn.className = "promo-btn";
+    btn.href = href;
+    btn.target = "_blank";
+    btn.rel = "nofollow sponsored noopener";
+    btn.textContent = b.button || "セール会場を見る";
+    box.appendChild(btn);
+    // A8のバナーは表示計測用の1×1画像も一緒に置く（A8のタグどおり）
+    if (safeUrl(b.pixel)) {
+      var px = document.createElement("img");
+      px.src = safeUrl(b.pixel);
+      px.width = 1; px.height = 1; px.alt = "";
+      px.style.cssText = "position:absolute;width:1px;height:1px;opacity:0;";
+      box.appendChild(px);
+    }
+    body.appendChild(box);
+    c.appendChild(body);
+    return c;
+  }
+
+  function renderMore() {
+    var list = state.list;
+    if (state.shown < list.length) {
+      var end = Math.min(state.shown + PAGE, list.length);
+      var frag = document.createDocumentFragment();
+      for (var i = state.shown; i < end; i++) {
+        frag.appendChild(card(list[i]));
+        // 番号検索（1件だけ）のときは出さない
+        if (banners.length && list.length > 1 && (i + 1) % BANNER_EVERY === 0) frag.appendChild(promo((i + 1) / BANNER_EVERY - 1));
+      }
+      itemsEl.appendChild(frag);
+      state.shown = end;
+    }
+    $("moreBtn").classList.toggle("show", state.shown < list.length);
+  }
+
+  // 一番下に近づいたら自動で続きを描く（使えないブラウザは「もっと見る」ボタンで）
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting && state.shown < state.list.length) renderMore();
+    }, { rootMargin: "800px 0px" }).observe($("sentinel"));
+  }
+  $("moreBtn").addEventListener("click", renderMore);
+
+  // URL末尾が #12 や #no-12 のときは、その番号で検索した状態で開く
+  function applyHash() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    var m = h.match(/^(?:no-?)?(\d+)$/i);
+    if (m) {
+      state.query = "No." + m[1];
+      qEl.value = state.query;
+      $("searchBox").classList.add("has-value");
+    }
+  }
+
+  window.addEventListener("hashchange", function () { applyHash(); render(); });
+
+  // ---- 操作 ----
+  var searchTimer = null;
+  qEl.addEventListener("input", function () {
+    state.query = qEl.value;
+    $("searchBox").classList.toggle("has-value", !!qEl.value);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(render, 150); // 入力のたびに描き直さず、少し待ってから
+  });
+  qEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") qEl.blur(); // スマホでキーボードを閉じる
+  });
+  $("clearBtn").addEventListener("click", function () {
+    qEl.value = "";
+    state.query = "";
+    $("searchBox").classList.remove("has-value");
+    render();
+  });
+  function setView(v) {
+    state.view = v;
+    try { localStorage.setItem("view", v); } catch (e) {}
+    render();
+  }
+  $("gridBtn").addEventListener("click", function () { setView("grid"); });
+  $("listBtn").addEventListener("click", function () { setView("list"); });
+
+
+  // ---- Yahoo!ショッピングの公開リスト（Yahooのお気に入りリストは1つ100件までなので分けている） ----
+  var YAHOO_LISTS = [
+    { name: "子ども用品", url: "https://yahoo.jp/umwezc" },
+    { name: "おもちゃ・工作", url: "https://yahoo.jp/tfW_QD" },
+    { name: "キッチン・日用品①", url: "https://yahoo.jp/sCz7yc" },
+    { name: "キッチン・日用品②", url: "https://yahoo.jp/tcBPkT" },
+    { name: "食べもの", url: "https://yahoo.jp/ZGV8Y8" },
+    { name: "家具・暮らし①", url: "https://yahoo.jp/5BhBgC" },
+    { name: "家具・暮らし②", url: "https://yahoo.jp/8w7K6n" },
+    { name: "家具・暮らし③", url: "https://yahoo.jp/rQpuMp" },
+    { name: "ファッション・スポーツ①", url: "https://yahoo.jp/ow-CRp" },
+    { name: "ファッション・スポーツ②", url: "https://yahoo.jp/wzZZUv" }
+  ];
+  (function setupYahoo() {
+    var btn = $("yahooBtn"), panel = $("yahooPanel"), box = $("yahooLinks");
+    if (!btn || !panel || !box) return;
+    YAHOO_LISTS.forEach(function (l) {
+      var a = document.createElement("a");
+      a.href = l.url; a.target = "_blank"; a.rel = "noopener sponsored";
+      a.textContent = l.name;
+      box.appendChild(a);
+    });
+    btn.addEventListener("click", function () {
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  })();
+
+  // ---- SNSアイコン：スマホではアプリを直接開く（開けなければWeb版へ） ----
+  (function setupAppLinks() {
+    var ua = navigator.userAgent || "";
+    var isAndroid = /Android/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    if (!isAndroid && !isIOS) return; // パソコンは今まで通りWeb版を新しいタブで開く
+    Array.prototype.forEach.call(document.querySelectorAll(".sns a[data-ios]"), function (a) {
+      a.addEventListener("click", function (e) {
+        var web = a.href;
+        if (isAndroid) {
+          var intent = a.getAttribute("data-android");
+          if (!intent) return;
+          e.preventDefault();
+          // アプリが無ければ browser_fallback_url でWeb版に戻る
+          location.href = intent.replace(/;end$/, ";S.browser_fallback_url=" + encodeURIComponent(web) + ";end");
+          return;
+        }
+        var scheme = a.getAttribute("data-ios");
+        if (!scheme) return;
+        e.preventDefault();
+        var left = false;
+        var onHide = function () { if (document.hidden) left = true; };
+        document.addEventListener("visibilitychange", onHide);
+        location.href = scheme;
+        // アプリに切り替わらなかった時だけWeb版を開く
+        setTimeout(function () {
+          document.removeEventListener("visibilitychange", onHide);
+          if (!left && !document.hidden) location.href = web;
+        }, 1500);
+      });
+    });
+  })();
+
+  buildTabs();
+  load();
+  loadBanners();
+})();
+</script>
+</body>
+</html>
