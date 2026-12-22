@@ -5,42 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>泊まった宿｜ママのお気に入りリスト</title>
 <meta name="description" content="たんちゃんが実際に泊まった旅館・ホテルの紹介ページです。">
-<meta name="theme-color" content="#b1c4aa">
-<link rel="icon" href="/favicon.ico?v=2" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="manifest" href="/site.webmanifest?v=2">
+<meta name="theme-color" content="#f5c5a9">
+<link rel="icon" href="/favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
 <link rel="canonical" href="https://shop.maple-me.com/stay.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ママのお気に入りリスト">
 <meta property="og:title" content="泊まった宿｜ママのお気に入りリスト">
 <meta property="og:description" content="たんちゃんが実際に泊まった旅館・ホテルの紹介ページです。">
 <meta property="og:url" content="https://shop.maple-me.com/stay.html">
-<meta property="og:image" content="https://shop.maple-me.com/ogp.png?v=3">
+<meta property="og:image" content="https://shop.maple-me.com/ogp.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="泊まった宿｜ママのお気に入りリスト">
 <meta name="twitter:description" content="たんちゃんが実際に泊まった旅館・ホテルの紹介ページです。">
-<meta name="twitter:image" content="https://shop.maple-me.com/ogp.png?v=3">
+<meta name="twitter:image" content="https://shop.maple-me.com/ogp.png?v=4">
 <style>
   /* 色・角丸・影は商品ページ（index.html）と同じ */
   :root {
-    --bg: #eef4ea;
+    --bg: #fff5e9;
+    --main: #f5c5a9;        /* メインカラー（選択中のボタン・番号など。文字は濃い茶で読みやすく） */
     --card: #ffffff;
-    --accent: #354a12;
-    --accent-soft: #d5e1cf;
-    --text: #26310f;
-    --muted: #5f6b55;
-    --line: #cbd8c4;
+    --accent: #d9815e;      /* ロゴ・強調色（枠線など。白文字を乗せると読みにくいので文字には使わない） */
+    --accent-ink: #9a4526;  /* 強調色を濃くした、小さい文字・白文字ボタン用 */
+    --pop: #ffe08a;         /* アクセント */
+    --accent-soft: #fde6d8;
+    --text: #4a2c20;
+    --muted: #735548;
+    --line: #f0d8c6;
     --radius: 16px;
-    --shadow: 0 2px 10px rgba(53, 74, 18, 0.10);
+    --shadow: 0 2px 10px rgba(120, 70, 40, 0.10);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    background: var(--bg);
+    background: linear-gradient(var(--main), var(--bg) 150px) no-repeat var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
     font-size: 15px;
@@ -54,7 +57,7 @@
   .profile { position: relative; text-align: center; padding-top: 16px; padding-bottom: 8px; }
   .profile h1 { margin: 0 0 4px; padding: 0 52px; font-size: 20px; letter-spacing: 0.05em; }
   .profile .sub { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
-  .profile .pr-note { margin: 0; font-size: 12px; color: #666; }
+  .profile .pr-note { margin: 0; font-size: 12px; color: var(--muted); }
 
   /* ===== メニュー（≡）商品ページと共通 ===== */
   /* メニューは表示切替の☰と見分けがつくよう「メニュー」の文字付き（12/12 本人指摘） */
@@ -63,19 +66,19 @@
     position: fixed; top: 4px; right: max(10px, calc(50% - 350px)); z-index: 30;
     display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
     width: 50px; height: 44px; border-radius: 14px; padding: 0; cursor: pointer;
-    background: var(--accent-soft); border: 1px solid #b1c4aa; box-shadow: var(--shadow);
-    color: var(--accent); line-height: 1;
+    background: var(--accent-soft); border: 1px solid #f5c5a9; box-shadow: var(--shadow);
+    color: var(--accent-ink); line-height: 1;
   }
   .menu-btn .mi { font-size: 18px; font-weight: 800; }
   .menu-btn .ml { font-size: 10px; font-weight: 800; letter-spacing: 0.02em; }
-  .menu-btn[aria-expanded="true"] { background: var(--accent); color: #fff; }
+  .menu-btn[aria-expanded="true"] { background: var(--main); border-color: var(--accent); color: var(--text); }
   .menu-panel {
     position: fixed; top: 54px; right: max(10px, calc(50% - 350px)); z-index: 30; min-width: 190px; text-align: left;
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(53,74,18,.20);
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(120,70,40,.20);
     padding: 6px;
   }
   .menu-panel a { display: block; padding: 10px 12px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 700; }
-  .menu-panel a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+  .menu-panel a[aria-current="page"] { background: var(--accent-soft); color: var(--accent-ink); }
   .menu-panel a:active { background: var(--accent-soft); }
 
   /* ===== 県の絞り込み ===== */
@@ -91,7 +94,7 @@
     border-radius: 999px; border: 1px solid var(--line); background: var(--card);
     color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
   }
-  .cats button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .cats button[aria-selected="true"] { background: var(--main); border-color: var(--accent); color: var(--text); }
 
   /* ===== 宿カード ===== */
   .status { color: var(--muted); font-size: 12px; padding: 8px 2px 4px; min-height: 26px; }
@@ -103,17 +106,17 @@
   .photos .track::-webkit-scrollbar { display: none; }
   .photos img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; object-position: 50% 65%; scroll-snap-align: start; display: block; }
   .photos .count { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
-  .photos .noimg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 13px; font-weight: 700; opacity: .7; }
+  .photos .noimg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--accent-ink); font-size: 13px; font-weight: 700; opacity: .7; }
   .stay .body { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .stay .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
-  .stay .area { font-weight: 800; color: #fff; background: var(--accent); padding: 2px 10px; border-radius: 999px; }
-  .stay .type { font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; }
+  .stay .area { font-weight: 800; color: var(--text); background: var(--main); padding: 2px 10px; border-radius: 999px; }
+  .stay .type { font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; }
   .stay .visited { color: var(--muted); }
   .stay .name { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.4; word-break: break-word; }
   .stay .points { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .stay .points li { font-size: 12px; font-weight: 700; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
   .stay .comment { margin: 0; font-size: 14px; background: var(--bg); border-radius: 12px; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; }
-  .stay .comment::before { content: "たんちゃんの感想"; display: block; font-size: 11px; font-weight: 800; color: var(--accent); margin-bottom: 2px; }
+  .stay .comment::before { content: "たんちゃんの感想"; display: block; font-size: 11px; font-weight: 800; color: var(--accent-ink); margin-bottom: 2px; }
   .shops { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 4px; }
   .shops a {
     display: flex; align-items: center; justify-content: center; text-align: center;
@@ -122,7 +125,7 @@
   }
   .shops a.rakuten { background: #bf0000; }
   .shops a.yahoo { background: #ff0033; }
-  .shops a.own { background: var(--accent); }
+  .shops a.own { background: var(--accent-ink); }
   .shops a:active { opacity: 0.8; }
 
   .empty { text-align: center; padding: 40px 16px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); color: var(--muted); }
