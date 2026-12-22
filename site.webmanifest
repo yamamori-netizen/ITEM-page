@@ -1,6 +1,6 @@
 {
-  "name": "たんちゃんのおすすめ",
-  "short_name": "たんちゃん",
+  "name": "ママのお気に入りリスト",
+  "short_name": "ママのお気に入り",
   "start_url": "/",
   "display": "browser",
   "background_color": "#eef4ea",
