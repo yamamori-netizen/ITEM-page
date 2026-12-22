@@ -58,8 +58,9 @@
 
   /* ===== メニュー（≡）商品ページと共通 ===== */
   /* メニューは表示切替の☰と見分けがつくよう「メニュー」の文字付き（12/12 本人指摘） */
+  /* スクロールしても右上に出したままにする（12/22 本人依頼） */
   .menu-btn {
-    position: absolute; top: 6px; right: 10px;
+    position: fixed; top: 4px; right: max(10px, calc(50% - 350px)); z-index: 30;
     display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
     width: 50px; height: 44px; border-radius: 14px; padding: 0; cursor: pointer;
     background: var(--accent-soft); border: 1px solid #b1c4aa; box-shadow: var(--shadow);
@@ -69,7 +70,7 @@
   .menu-btn .ml { font-size: 10px; font-weight: 800; letter-spacing: 0.02em; }
   .menu-btn[aria-expanded="true"] { background: var(--accent); color: #fff; }
   .menu-panel {
-    position: absolute; top: 56px; right: 10px; z-index: 30; min-width: 190px; text-align: left;
+    position: fixed; top: 54px; right: max(10px, calc(50% - 350px)); z-index: 30; min-width: 190px; text-align: left;
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(53,74,18,.20);
     padding: 6px;
   }
@@ -81,7 +82,7 @@
   .cats { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
   .cats-inner {
     display: flex; gap: 6px; overflow-x: auto; white-space: nowrap;
-    padding: 8px 12px; max-width: 720px; margin: 0 auto;
+    padding: 8px 72px 8px 12px; max-width: 720px; margin: 0 auto; /* 右側は固定メニューの分 */
     scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
   .cats-inner::-webkit-scrollbar { display: none; }
