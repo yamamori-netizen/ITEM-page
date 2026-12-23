@@ -172,5 +172,118 @@
         "text": "海の景色も水族館も楽しめて、子連れ旅行にぴったりの鳥羽でした♨"
       }
     ]
+  },
+  {
+    "id": "stay-taoya-shima",
+    "slug": "taoya-shima",
+    "name": "TAOYA志摩",
+    "type": "ホテル",
+    "area": "三重県",
+    "place": "三重県鳥羽市（浦村町）",
+    "visited": "12月",
+    "with": "家族",
+    "title": "【TAOYA志摩】家族で泊まった感想ブログ｜敷地から海岸へ行けるオールインクルーシブの宿（三重・鳥羽）",
+    "published": "2026-12-23",
+    "updated": "2026-12-23",
+    "draft": false,
+    "summary": "敷地内からそのまま海岸へ。お酒やおつまみ、アイス、夜食まで楽しめるオールインクルーシブで、キッズスペースや卓球もあるホテル。",
+    "points": [
+      "敷地内から海岸へ",
+      "オールインクルーシブ",
+      "夜食あり",
+      "キッズスペース",
+      "卓球"
+    ],
+    "photos": [
+      "/stay/shima-beach.jpg"
+    ],
+    "sections": [
+      {
+        "heading": "",
+        "text": "12月に、家族で「TAOYA志摩」に泊まってきました！",
+        "photos": [
+          {
+            "src": "/stay/shima-beach.jpg",
+            "cap": "目の前の海岸（人物はイラストに加工）"
+          }
+        ]
+      },
+      {
+        "heading": "敷地内からそのまま海岸へ",
+        "text": "敷地内から、そのまま海岸に行けます🏖️",
+        "photos": [
+          {
+            "src": "/stay/shima-path.jpg",
+            "cap": "敷地から海岸へ向かう道"
+          },
+          {
+            "src": "/stay/shima-footbath.jpg",
+            "cap": "海を眺める足湯（人物はイラストに加工）"
+          }
+        ]
+      },
+      {
+        "heading": "キッズスペースや卓球も",
+        "text": "キッズスペースや卓球などもあります。",
+        "photos": [
+          {
+            "src": "/stay/shima-kids.jpg",
+            "cap": "キッズスペース（人物はイラストに加工）"
+          },
+          {
+            "src": "/stay/shima-gallery.jpg",
+            "cap": "館内のギャラリー（人物はイラストに加工）"
+          }
+        ]
+      },
+      {
+        "heading": "オールインクルーシブで、夜食まで",
+        "text": "ここもオールインクルーシブで、お酒やおつまみ、アイスなどを楽しめます🍺🍦\n夜食もあります。",
+        "photos": [
+          {
+            "src": "/stay/shima-lounge.jpg",
+            "cap": "ラウンジでひと休み"
+          },
+          {
+            "src": "https://trvimg.r10s.jp/share/image_up/136972/origin/825b6f4ec319fd337e99e52de809644852a351a2.47.9.26.3.jpg?fit=inside%7C888:498",
+            "cap": "ラウンジ（楽天トラベルより）"
+          },
+          {
+            "src": "https://trvimg.r10s.jp/share/image_up/136972/origin/c8f2bafa592362c111ec34383618a5608ccae1e8.47.9.26.3.jpg?fit=inside%7C888:498",
+            "cap": "バイキングレストラン（楽天トラベルより）"
+          }
+        ]
+      },
+      {
+        "heading": "夜も館内が明るくて安心",
+        "text": "夜間も館内の電気をつけてくれているので、ちょっと飲み物を取りに行くのも怖くありません。"
+      },
+      {
+        "heading": "お部屋と景色",
+        "text": "",
+        "photos": [
+          {
+            "src": "/stay/shima-room.jpg",
+            "cap": "お部屋（人物はイラストに加工）"
+          },
+          {
+            "src": "/stay/shima-view.jpg",
+            "cap": "お部屋からの景色"
+          },
+          {
+            "src": "/stay/shima-exterior.jpg",
+            "cap": "ホテルの外観"
+          },
+          {
+            "src": "https://trvimg.r10s.jp/share/image_up/136972/origin/ae33814feced16cbb696668558d619f1b42da0b4.47.9.26.3.jpg?fit=inside%7C888:498",
+            "cap": "インフィニティ温泉の露天風呂（楽天トラベルより）"
+          }
+        ]
+      }
+    ],
+    "links": {
+      "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5a1530c7.d364c359.5a1530c8.9ea528b6/_RTLink162732?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F136972%2F&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9",
+      "yahoo": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3794171&pid=892785142&vc_url=https%3A%2F%2Ftravel.yahoo.co.jp%2F00001804%2F"
+    }
   }
 ]
