@@ -144,6 +144,10 @@
         "text": "泊まったお部屋には、海が見える露天風呂が付いていました♨",
         "photos": [
           {
+            "src": "/stay/toba-roombath.jpg",
+            "cap": "お部屋の露天風呂"
+          },
+          {
             "src": "/stay/toba-roombath.mp4",
             "poster": "/stay/toba-roombath-poster.jpg",
             "cap": "お部屋の露天風呂から見える景色（動画・音なし）"
