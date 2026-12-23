@@ -82,7 +82,8 @@
         "heading": "まとめ",
         "text": "宿泊はもちろん、ちょっとしたお出かけ先としてもおすすめしたいお宿です♨️"
       }
-    ]
+    ],
+    "room_bath": "客室露天風呂付きのお部屋あり"
   },
   {
     "id": "stay-toba",
@@ -171,7 +172,8 @@
         "heading": "まとめ",
         "text": "海の景色も水族館も楽しめて、子連れ旅行にぴったりの鳥羽でした♨"
       }
-    ]
+    ],
+    "room_bath": "お部屋のタイプによって内風呂あり・なしがあります（楽天トラベルの部屋一覧より）"
   },
   {
     "id": "stay-taoya-shima",
@@ -192,7 +194,8 @@
       "オールインクルーシブ",
       "夜食あり",
       "キッズスペース",
-      "卓球"
+      "卓球",
+      "お部屋にお風呂あり"
     ],
     "photos": [
       "/stay/shima-beach.jpg"
@@ -279,11 +282,26 @@
             "cap": "インフィニティ温泉の露天風呂（楽天トラベルより）"
           }
         ]
+      },
+      {
+        "heading": "お部屋のお風呂",
+        "text": "家族連れにとって、お部屋のお風呂は大事なポイント！\n泊まったお部屋には、浴槽とシャワー、洗面台とトイレが付いていました🛁",
+        "photos": [
+          {
+            "src": "/stay/shima-bath.jpg",
+            "cap": "お部屋のお風呂（浴槽とシャワー）"
+          },
+          {
+            "src": "/stay/shima-washroom.jpg",
+            "cap": "洗面台とトイレ"
+          }
+        ]
       }
     ],
     "links": {
       "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5a1530c7.d364c359.5a1530c8.9ea528b6/_RTLink162732?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F136972%2F&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9",
       "yahoo": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3794171&pid=892785142&vc_url=https%3A%2F%2Ftravel.yahoo.co.jp%2F00001804%2F"
-    }
+    },
+    "room_bath": "浴槽とシャワー、洗面台、トイレ付き（泊まったお部屋）"
   }
 ]
