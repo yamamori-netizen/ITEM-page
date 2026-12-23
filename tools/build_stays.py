@@ -62,8 +62,14 @@ def booking_buttons(links, big=True):
     if not btns:
         return ""
     cls = "book" + ("" if big else " book-sm")
-    return '<div class="%s">%s</div>' % (cls, "".join(
-        '<a class="%s" href="%s" target="_blank" rel="noopener sponsored">%s</a>' % (c, e(u), e(t)) for c, u, t in btns))
+    # NAINS（バリューコマース）のリンクは表示計測用の1×1画像も一緒に置く（MyLinkのコードどおり）
+    pix = ""
+    m = re.search(r"valuecommerce\.com/servlet/referral\?sid=(\d+)&pid=(\d+)", y)
+    if m:
+        pix = ('<img src="https://ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=%s&amp;pid=%s" '
+               'width="1" height="1" alt="" style="position:absolute;width:1px;height:1px;opacity:0">') % m.groups()
+    return '<div class="%s">%s%s</div>' % (cls, "".join(
+        '<a class="%s" href="%s" target="_blank" rel="noopener sponsored">%s</a>' % (c, e(u), e(t)) for c, u, t in btns), pix)
 
 
 def figure(p, eager=False):
