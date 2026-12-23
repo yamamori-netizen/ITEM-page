@@ -25,5 +25,26 @@
     "links": {
       "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5a1530c7.d364c359.5a1530c8.9ea528b6/_RTLink162732?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F7121%2F&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9"
     }
+  },
+  {
+    "id": "stay-toba",
+    "name": "大江戸温泉物語Premium 鳥羽彩朝楽",
+    "type": "ホテル",
+    "area": "三重県",
+    "visited": "",
+    "photos": [
+      "/stay/toba-1.jpg",
+      "/stay/toba-2.jpg",
+      "https://trvimg.r10s.jp/share/image_up/108905/origin/26387c303ba77a0bb69cb90a4eb3372b45df4264.47.9.26.3.jpg?fit=inside%7C888:498",
+      "https://trvimg.r10s.jp/share/image_up/108905/origin/7596864f266b67d2cbd6f07cf96cd6132a7c3834.47.9.26.3.jpg?fit=inside%7C888:498",
+      "https://trvimg.r10s.jp/share/image_up/108905/origin/b0359085a9c84ff1b42f1cc07172eb7572ea2065.47.9.26.3.jpg?fit=inside%7C888:498",
+      "https://trvimg.r10s.jp/share/image_up/108905/origin/938b8780c7684de5811d6e4853df93c43fea3e7d.47.9.26.3.jpg?fit=inside%7C888:498",
+      "/stay/toba-aquarium.jpg"
+    ],
+    "points": [],
+    "comment": "",
+    "links": {
+      "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5a1530c7.d364c359.5a1530c8.9ea528b6/_RTLink162732?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F108905%2F&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9"
+    }
   }
 ]
