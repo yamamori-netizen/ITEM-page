@@ -89,30 +89,88 @@
     "name": "大江戸温泉物語Premium 鳥羽彩朝楽",
     "type": "ホテル",
     "area": "三重県",
-    "visited": "",
+    "visited": "6月",
     "photos": [
-      "/stay/toba-1.jpg",
-      "/stay/toba-2.jpg",
-      "https://trvimg.r10s.jp/share/image_up/108905/origin/26387c303ba77a0bb69cb90a4eb3372b45df4264.47.9.26.3.jpg?fit=inside%7C888:498",
-      "https://trvimg.r10s.jp/share/image_up/108905/origin/7596864f266b67d2cbd6f07cf96cd6132a7c3834.47.9.26.3.jpg?fit=inside%7C888:498",
-      "https://trvimg.r10s.jp/share/image_up/108905/origin/b0359085a9c84ff1b42f1cc07172eb7572ea2065.47.9.26.3.jpg?fit=inside%7C888:498",
-      "https://trvimg.r10s.jp/share/image_up/108905/origin/938b8780c7684de5811d6e4853df93c43fea3e7d.47.9.26.3.jpg?fit=inside%7C888:498",
-      "/stay/toba-aquarium.jpg"
+      "/stay/toba-1.jpg"
     ],
-    "points": [],
+    "points": [
+      "海を眺める足湯",
+      "オールインクルーシブ",
+      "カラオケ",
+      "鳥羽水族館も"
+    ],
     "comment": "",
     "links": {
       "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5a1530c7.d364c359.5a1530c8.9ea528b6/_RTLink162732?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F108905%2F&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9",
       "yahoo": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3794171&pid=892785142&vc_url=https%3A%2F%2Ftravel.yahoo.co.jp%2F00900693%2F"
     },
     "slug": "toba-saichoraku",
-    "title": "",
+    "title": "【鳥羽彩朝楽】家族で泊まった感想ブログ｜海を眺める足湯とオールインクルーシブ（三重・鳥羽）",
     "place": "三重県鳥羽市",
-    "with": "",
-    "published": "",
-    "updated": "",
-    "draft": true,
-    "summary": "",
-    "sections": []
+    "with": "家族",
+    "published": "2026-12-23",
+    "updated": "2026-12-23",
+    "draft": false,
+    "summary": "海を眺める足湯、アイスやビールを好きに楽しめるオールインクルーシブ、カラオケも。鳥羽水族館とあわせて楽しんだ鳥羽のホテル。",
+    "sections": [
+      {
+        "heading": "",
+        "text": "6月に、家族で鳥羽へ行ってきました！\n\n泊まったのは「大江戸温泉物語Premium 鳥羽彩朝楽」。\nロビーの大きな窓の向こうに、海と緑の山が広がっています🌊",
+        "photos": [
+          {
+            "src": "/stay/toba-1.jpg",
+            "cap": "海を眺められる足湯（人物はイラストに加工）"
+          }
+        ]
+      },
+      {
+        "heading": "海を眺められる足湯",
+        "text": "気に入ったのが、海を眺められる足湯！\n子どもたちも並んで座って、のんびり景色を楽しんでいました☺",
+        "photos": [
+          {
+            "src": "https://trvimg.r10s.jp/share/image_up/108905/origin/26387c303ba77a0bb69cb90a4eb3372b45df4264.47.9.26.3.jpg?fit=inside%7C888:498",
+            "cap": "外観（楽天トラベルより）"
+          },
+          {
+            "src": "https://trvimg.r10s.jp/share/image_up/108905/origin/7596864f266b67d2cbd6f07cf96cd6132a7c3834.47.9.26.3.jpg?fit=inside%7C888:498",
+            "cap": "インフィニティ露天風呂（楽天トラベルより）"
+          }
+        ]
+      },
+      {
+        "heading": "オールインクルーシブとカラオケ",
+        "text": "オールインクルーシブなので、アイスキャンディーやビールを好きなときに楽しめるのも嬉しいポイント🍦🍺\n\nカラオケもあって、子どもは初めてのカラオケを体験しました🎤",
+        "photos": [
+          {
+            "src": "https://trvimg.r10s.jp/share/image_up/108905/origin/b0359085a9c84ff1b42f1cc07172eb7572ea2065.47.9.26.3.jpg?fit=inside%7C888:498",
+            "cap": "夕食バイキングのイメージ（楽天トラベルより）"
+          }
+        ]
+      },
+      {
+        "heading": "夕暮れのロビー",
+        "text": "日が暮れるころには、窓の外が一面きれいな青色に。\nロビーで座って眺めているだけでも、旅行に来たなぁという気分になれます✨",
+        "photos": [
+          {
+            "src": "/stay/toba-2.jpg",
+            "cap": "夕暮れのロビー（人物はイラストに加工）"
+          }
+        ]
+      },
+      {
+        "heading": "寄り道：鳥羽水族館",
+        "text": "鳥羽水族館にも行ってきました。\n大きな水槽をゆうゆうと泳ぐウミガメは、迫力たっぷり🐢",
+        "photos": [
+          {
+            "src": "/stay/toba-aquarium.jpg",
+            "cap": "鳥羽水族館のウミガメ（人物はイラストに加工）"
+          }
+        ]
+      },
+      {
+        "heading": "まとめ",
+        "text": "海の景色も水族館も楽しめて、子連れ旅行にぴったりの鳥羽でした♨"
+      }
+    ]
   }
 ]
