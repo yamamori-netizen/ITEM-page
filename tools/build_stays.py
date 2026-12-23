@@ -77,6 +77,11 @@ def figure(p, eager=False):
         p = {"src": p, "cap": ""}
     cap = '<figcaption>%s</figcaption>' % e(p.get("cap")) if p.get("cap") else ""
     load = "eager" if eager else "lazy"
+    if p["src"].endswith(".mp4"):
+        # 動画（音なし）。poster があれば最初に表示
+        poster = ' poster="%s"' % e(p["poster"]) if p.get("poster") else ""
+        return ('<figure class="ph"><video src="%s"%s controls muted playsinline preload="metadata" '
+                'aria-label="%s"></video>%s</figure>') % (e(p["src"]), poster, e(p.get("cap") or ""), cap)
     # 楽天トラベルの写真が消えて読めない時は枠ごと外す
     return ('<figure class="ph"><img src="%s" alt="%s" loading="%s" decoding="async" referrerpolicy="no-referrer" '
             'onerror="this.parentNode.remove()">%s</figure>') % (e(p["src"]), e(p.get("cap") or ""), load, cap)
@@ -128,7 +133,7 @@ STYLE = """
   .byline { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
   .byline .av { width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft) url(/icon-192.png?v=3) center/cover; flex: 0 0 auto; }
   .ph { margin: 14px 0; }
-  .ph img { width: 100%; height: auto; display: block; border-radius: var(--radius); background: var(--accent-soft); }
+  .ph img, .ph video { width: 100%; height: auto; display: block; border-radius: var(--radius); background: var(--accent-soft); }
   .ph figcaption { font-size: 12px; color: var(--muted); text-align: center; margin-top: 4px; line-height: 1.5; }
   .facts { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); margin: 14px 0; font-size: 14px; line-height: 1.5; }
   .facts th { width: 34%; text-align: left; background: var(--accent-soft); padding: 10px 12px; font-weight: 700; border-bottom: 1px solid #fff; }
