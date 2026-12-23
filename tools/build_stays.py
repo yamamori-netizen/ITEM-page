@@ -293,7 +293,7 @@ def build_article(s, others):
         for i, p in enumerate(secs[0].get("photos") or []):
             out.append(figure(p, eager=(i == 0)))
     rows = [("宿の名前", s["name"]), ("場所", s.get("place") or s.get("area")), ("宿の種類", s.get("type")),
-            ("泊まった時期", s.get("visited")), ("一緒に行った人", s.get("with"))]
+            ("泊まった時期", s.get("visited")), ("一緒に行った人", s.get("with")), ("お部屋のお風呂", s.get("room_bath"))]
     out.append('<table class="facts">' + "".join(
         f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in rows if v) + "</table>")
     out.append(booking_buttons(s.get("links")))
