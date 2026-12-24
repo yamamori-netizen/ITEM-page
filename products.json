@@ -348,5 +348,33 @@
       "amazon": "",
       "own": ""
     }
+  },
+  {
+    "no": 42,
+    "name": "アンパンマン 靴下 キッズ ベビーソックス（ばいきんまん）",
+    "category": "子ども用品",
+    "image": "https://shop.maple-me.com/images/no42_baikinman_socks.jpg",
+    "price": 548,
+    "comment": "ふわふわで暖かい、滑り止めつきの靴下",
+    "links": {
+      "rakuten": "https://hb.afl.rakuten.co.jp/ichiba/59606c32.253f0403.59606c33.7d962b94/_RTLink162732?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmammys%2Ffk497%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9",
+      "yahoo": "",
+      "amazon": "",
+      "own": ""
+    }
+  },
+  {
+    "no": 43,
+    "name": "みいつけた! フード付きバスタオル オフロスキー",
+    "category": "子ども用品",
+    "image": "https://shop.maple-me.com/images/no43_ofurosky_towel.jpg",
+    "price": 2717,
+    "comment": "お風呂上がりにオフロスキーになれるバスタオル",
+    "links": {
+      "rakuten": "https://hb.afl.rakuten.co.jp/ichiba/59606c32.253f0403.59606c33.7d962b94/_RTLink162732?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Falphakids%2Foem9bp425100%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9",
+      "yahoo": "",
+      "amazon": "",
+      "own": ""
+    }
   }
 ]
