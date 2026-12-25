@@ -322,6 +322,20 @@
     }
   },
   {
+    "no": 27,
+    "name": "GENI チョコっとパズル",
+    "category": "おもちゃ・工作",
+    "image": "https://shop.maple-me.com/images/no27_geni_chocopuzzle.jpg",
+    "price": 2860,
+    "comment": "チョコみたいな見た目の模様合わせパズル",
+    "links": {
+      "rakuten": "",
+      "yahoo": "",
+      "amazon": "",
+      "own": "https://px.a8.net/svt/ejp?a8mat=4BGWQ7+9ZLWH6+4XVW+BW8O2&a8ejpredirect=https%3A%2F%2Fec.ed-inter.co.jp%2Fc%2Fgr1%2FSERIES%2Fpocketchiiku%2F828373"
+    }
+  },
+  {
     "no": 32,
     "name": "GENI にぎにぎキャンディ",
     "category": "おもちゃ・工作",
@@ -333,6 +347,20 @@
       "yahoo": "",
       "amazon": "",
       "own": "https://px.a8.net/svt/ejp?a8mat=4BGWQ7+9ZLWH6+4XVW+BW8O2&a8ejpredirect=https%3A%2F%2Fec.ed-inter.co.jp%2Fc%2Fgr1%2FSERIES%2Fpocketchiiku%2F828359"
+    }
+  },
+  {
+    "no": 33,
+    "name": "GENI とことこスロープトイ あわてんぼうHarry",
+    "category": "おもちゃ・工作",
+    "image": "https://shop.maple-me.com/images/no33_geni_harry.jpg",
+    "price": 2200,
+    "comment": "坂をトコトコ歩いて最後に転ぶハリネズミ",
+    "links": {
+      "rakuten": "",
+      "yahoo": "",
+      "amazon": "",
+      "own": "https://px.a8.net/svt/ejp?a8mat=4BGWQ7+9ZLWH6+4XVW+BW8O2&a8ejpredirect=https%3A%2F%2Fec.ed-inter.co.jp%2Fc%2Fgr1%2FSERIES%2Fretronforest%2F828304"
     }
   },
   {
