@@ -342,7 +342,7 @@
       "スタッフさんが明るく優しい"
     ],
     "photos": [
-      "/stay/masago-view.jpg"
+      "/stay/masago-boat.jpg"
     ],
     "sections": [
       {
@@ -350,8 +350,8 @@
         "text": "10月末に、パパの両親と一緒に、篠島の「真砂 悠々庵」に泊まってきました！",
         "photos": [
           {
-            "src": "/stay/masago-view.jpg",
-            "cap": "宿から見える海とビーチ"
+            "src": "/stay/masago-boat.jpg",
+            "cap": "篠島へ向かう船"
           }
         ]
       },
@@ -359,10 +359,6 @@
         "heading": "まずは船で島へ",
         "text": "まずは、島に行くっていうのが良かった！⛴️\nちょっと散歩しながら、旅館に到着しました。",
         "photos": [
-          {
-            "src": "/stay/masago-boat.jpg",
-            "cap": "篠島へ向かう船"
-          },
           {
             "src": "/stay/masago-shipwindow.jpg",
             "cap": "船の窓から見える海"
@@ -373,6 +369,10 @@
         "heading": "目の前のビーチをお散歩",
         "text": "10月末で海には入れない時期だったけど、目の前のビーチをお散歩しました🏖️",
         "photos": [
+          {
+            "src": "/stay/masago-view.jpg",
+            "cap": "宿から見える海とビーチ"
+          },
           {
             "src": "/stay/masago-beach.jpg",
             "cap": "目の前のビーチ"
