@@ -319,5 +319,116 @@
       "yahoo": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3794171&pid=892785142&vc_url=https%3A%2F%2Ftravel.yahoo.co.jp%2F00001804%2F"
     },
     "room_bath": "浴槽とシャワー、洗面台、トイレ付き（泊まったお部屋）"
+  },
+  {
+    "id": "stay-masago-yuyuan",
+    "slug": "masago-yuyuan",
+    "name": "篠島離宮 真砂 悠々庵",
+    "type": "旅館",
+    "area": "愛知県",
+    "place": "愛知県知多郡南知多町（篠島）",
+    "visited": "10月末",
+    "with": "家族（パパの両親と）",
+    "room_bath": "バルコニーに木の露天風呂（泊まったお部屋）",
+    "title": "【篠島 真砂 悠々庵】泊まった感想ブログ｜船で渡る島の旅館とバルコニーの木のお風呂（愛知・南知多）",
+    "published": "2026-12-27",
+    "updated": "2026-12-27",
+    "draft": false,
+    "summary": "船で渡る篠島の旅館。目の前のビーチをお散歩して、バルコニーの木のお風呂でのんびり。スタッフさんがみんな明るくて優しい素敵な宿。",
+    "points": [
+      "船で渡る島の宿",
+      "バルコニーに木のお風呂",
+      "目の前がビーチ",
+      "スタッフさんが明るく優しい"
+    ],
+    "photos": [
+      "/stay/masago-view.jpg"
+    ],
+    "sections": [
+      {
+        "heading": "",
+        "text": "10月末に、パパの両親と一緒に、篠島の「真砂 悠々庵」に泊まってきました！",
+        "photos": [
+          {
+            "src": "/stay/masago-view.jpg",
+            "cap": "宿から見える海とビーチ"
+          }
+        ]
+      },
+      {
+        "heading": "まずは船で島へ",
+        "text": "まずは、島に行くっていうのが良かった！⛴️\nちょっと散歩しながら、旅館に到着しました。",
+        "photos": [
+          {
+            "src": "/stay/masago-boat.jpg",
+            "cap": "篠島へ向かう船"
+          },
+          {
+            "src": "/stay/masago-shipwindow.jpg",
+            "cap": "船の窓から見える海"
+          }
+        ]
+      },
+      {
+        "heading": "目の前のビーチをお散歩",
+        "text": "10月末で海には入れない時期だったけど、目の前のビーチをお散歩しました🏖️",
+        "photos": [
+          {
+            "src": "/stay/masago-beach.jpg",
+            "cap": "目の前のビーチ"
+          }
+        ]
+      },
+      {
+        "heading": "お部屋のお風呂",
+        "text": "写真だと写りが悪いけど、バルコニーに木のお風呂があって、入り心地も良かったです♨",
+        "photos": [
+          {
+            "src": "/stay/masago-roombath.jpg",
+            "cap": "バルコニーの木のお風呂"
+          },
+          {
+            "src": "/stay/masago-room.jpg",
+            "cap": "和室のお部屋"
+          }
+        ]
+      },
+      {
+        "heading": "明るくて優しいスタッフさん",
+        "text": "お宿のスタッフの方がみんなすごく明るくて優しい、素敵な宿でした☺"
+      },
+      {
+        "heading": "ご飯",
+        "text": "ご飯も美味しかったです🍽",
+        "photos": [
+          {
+            "src": "https://trvimg.r10s.jp/share/HOTEL/108923/108923.jpg",
+            "cap": "真砂 悠々庵（楽天トラベルより）"
+          }
+        ]
+      },
+      {
+        "heading": "篠島の思い出",
+        "text": "",
+        "photos": [
+          {
+            "src": "/stay/masago-tai.jpg",
+            "cap": "大きな鯛のモニュメント"
+          },
+          {
+            "src": "/stay/masago-panel.jpg",
+            "cap": "篠島の顔出しパネル"
+          },
+          {
+            "src": "/stay/masago-fishing.jpg",
+            "cap": "堤防で釣り"
+          }
+        ]
+      }
+    ],
+    "links": {
+      "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5a1530c7.d364c359.5a1530c8.9ea528b6/_RTLink162732?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F108923%2F&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9",
+      "yahoo": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3794171&pid=892785142&vc_url=https%3A%2F%2Ftravel.yahoo.co.jp%2F00920872%2F"
+    }
   }
 ]
