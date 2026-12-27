@@ -467,16 +467,6 @@
         ]
       },
       {
-        "heading": "お部屋からの海",
-        "text": "桟橋をよく見ると、パパが釣りをしています🎣",
-        "photos": [
-          {
-            "src": "/stay/urashima-pier.jpg",
-            "cap": "桟橋で釣りをするパパ"
-          }
-        ]
-      },
-      {
         "heading": "お部屋",
         "text": "",
         "photos": [
@@ -505,6 +495,16 @@
           {
             "src": "/stay/urashima-dinner.jpg",
             "cap": "伊勢海老ののったお料理"
+          }
+        ]
+      },
+      {
+        "heading": "よく見ると…",
+        "text": "桟橋をよく見ると、パパが釣りをしています🎣",
+        "photos": [
+          {
+            "src": "/stay/urashima-pier.jpg",
+            "cap": "桟橋で釣りをするパパ"
           }
         ]
       }
