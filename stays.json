@@ -430,5 +430,81 @@
       "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5a1530c7.d364c359.5a1530c8.9ea528b6/_RTLink162732?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F108923%2F&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9",
       "yahoo": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3794171&pid=892785142&vc_url=https%3A%2F%2Ftravel.yahoo.co.jp%2F00920872%2F"
     }
+  },
+  {
+    "id": "stay-sun-urashima",
+    "slug": "sun-urashima",
+    "name": "鳥羽本浦温泉 サン浦島 悠季の里",
+    "type": "旅館",
+    "area": "三重県",
+    "place": "三重県鳥羽市（本浦温泉）",
+    "visited": "",
+    "with": "",
+    "room_bath": "温泉露天風呂付きの特別室あり（宿の情報より）",
+    "title": "【サン浦島 悠季の里】泊まった感想ブログ｜海が見える鳥羽の温泉旅館（三重・鳥羽）",
+    "published": "2026-12-27",
+    "updated": "2026-12-27",
+    "draft": true,
+    "summary": "海が見える和室と、伊勢海老ののったお料理。鳥羽・本浦温泉の旅館。",
+    "points": [
+      "海が見えるお部屋",
+      "伊勢海老",
+      "温泉"
+    ],
+    "photos": [
+      "/stay/urashima-view.jpg"
+    ],
+    "sections": [
+      {
+        "heading": "",
+        "text": "【いつ・誰と】鳥羽の「サン浦島 悠季の里」に泊まってきました！",
+        "photos": [
+          {
+            "src": "/stay/urashima-view.jpg",
+            "cap": "お部屋から見える海"
+          }
+        ]
+      },
+      {
+        "heading": "お部屋",
+        "text": "【お部屋の感想】",
+        "photos": [
+          {
+            "src": "/stay/urashima-room1.jpg",
+            "cap": "和室のお部屋"
+          },
+          {
+            "src": "/stay/urashima-room2.jpg",
+            "cap": "海が見える和室"
+          },
+          {
+            "src": "/stay/urashima-window.jpg",
+            "cap": "窓際とお布団"
+          }
+        ]
+      },
+      {
+        "heading": "お部屋のお風呂",
+        "text": "【お部屋のお風呂】"
+      },
+      {
+        "heading": "ご飯",
+        "text": "【ご飯の感想】",
+        "photos": [
+          {
+            "src": "/stay/urashima-dinner.jpg",
+            "cap": "伊勢海老ののったお料理"
+          }
+        ]
+      },
+      {
+        "heading": "まとめ",
+        "text": "【まとめ】"
+      }
+    ],
+    "links": {
+      "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5a1530c7.d364c359.5a1530c8.9ea528b6/_RTLink162732?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F8647%2F&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9",
+      "yahoo": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3794171&pid=892785142&vc_url=https%3A%2F%2Ftravel.yahoo.co.jp%2F00001347%2F"
+    }
   }
 ]
