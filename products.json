@@ -730,7 +730,7 @@
   {
     "no": 60,
     "name": "ルルルン ハイドラVマスク28枚",
-    "category": "美容・健康",
+    "category": "ファッション・美容",
     "image": "https://item-shopping.c.yimg.jp/i/n/lululun_hydras-2212_i_20261118124040",
     "price": 2640,
     "comment": "28枚入りのシートマスク",
@@ -744,7 +744,7 @@
   {
     "no": 61,
     "name": "アップルの紅茶 ティーバッグ15袋",
-    "category": "食品",
+    "category": "食べもの",
     "image": "https://item-shopping.c.yimg.jp/i/n/sawaicoffee_i-t-apf-01-bag",
     "price": 586,
     "comment": "りんごの香りの紅茶ティーバッグ",
@@ -758,7 +758,7 @@
   {
     "no": 62,
     "name": "シルクナイトキャップ",
-    "category": "美容・健康",
+    "category": "ファッション・美容",
     "image": "https://item-shopping.c.yimg.jp/i/n/sakura-forest_4589814751_2_d_20260217165806",
     "price": 2780,
     "comment": "長い髪も入る筒型のシルク100%ナイトキャップ",
@@ -772,7 +772,7 @@
   {
     "no": 63,
     "name": "アリスのクッキー缶",
-    "category": "食品",
+    "category": "食べもの",
     "image": "https://item-shopping.c.yimg.jp/i/n/rainette_cc-a_i_20260615130020",
     "price": 3860,
     "comment": "不思議の国のアリスのクッキー缶",
@@ -808,6 +808,76 @@
       "rakuten": "https://hb.afl.rakuten.co.jp/ichiba/59606c32.253f0403.59606c33.7d962b94/_RTLink162732?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmatsukiyo%2F4987176377951%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9",
       "yahoo": "",
       "amazon": "https://www.amazon.co.jp/dp/B0GF846GSQ?linkCode=ll2&tag=tanchanmama-22&linkId=a1f46d9d64b0cbedbcce33058ea6bd8f&ref_=as_li_ss_tl",
+      "own": ""
+    }
+  },
+  {
+    "no": 79,
+    "name": "ケーブル編みニットワンピース",
+    "category": "子ども用品",
+    "image": "https://item-shopping.c.yimg.jp/i/n/skyward_2609xlg828_1_d_20261023125927",
+    "price": 3280,
+    "comment": "ケーブル編みの綿ニットワンピース 80〜130cm",
+    "links": {
+      "rakuten": "",
+      "yahoo": "https://yahoo.jp/PUyaga",
+      "amazon": "",
+      "own": ""
+    }
+  },
+  {
+    "no": 80,
+    "name": "肩フリルのニットワンピース",
+    "category": "子ども用品",
+    "image": "https://item-shopping.c.yimg.jp/i/n/joypot_1504_4",
+    "price": 2980,
+    "comment": "肩フリルのニットワンピース 73〜110cm",
+    "links": {
+      "rakuten": "",
+      "yahoo": "https://yahoo.jp/USrk-k",
+      "amazon": "",
+      "own": ""
+    }
+  },
+  {
+    "no": 81,
+    "name": "コーデュロイの丸えりワンピース",
+    "category": "子ども用品",
+    "image": "https://item-shopping.c.yimg.jp/i/n/greensmiling_gr261030baby102_3_d_20261104161338",
+    "price": 2151,
+    "comment": "レースの丸えりのコーデュロイワンピース 73〜100cm",
+    "links": {
+      "rakuten": "",
+      "yahoo": "https://yahoo.jp/PnNTxG",
+      "amazon": "",
+      "own": ""
+    }
+  },
+  {
+    "no": 88,
+    "name": "リラックマ ホットアイマスク 7枚入",
+    "category": "ファッション・美容",
+    "image": "https://tshop.r10s.jp/gjapan-beauty/cabinet/feisukaba-/14025746/imgrc0123955496.jpg",
+    "price": 1078,
+    "comment": "リラックマ・コリラックマ・キイロイトリの顔のアイマスク",
+    "links": {
+      "rakuten": "https://hb.afl.rakuten.co.jp/ichiba/59606c32.253f0403.59606c33.7d962b94/_RTLink162732?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgjapan-beauty%2F100000843%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9",
+      "yahoo": "",
+      "amazon": "",
+      "own": ""
+    }
+  },
+  {
+    "no": 89,
+    "name": "リラックスゆたぽん 目もと用 リラックマ",
+    "category": "ファッション・美容",
+    "image": "https://tshop.r10s.jp/nrfonline/cabinet/onesell025/nrff3d21e6724.jpg",
+    "price": 4172,
+    "comment": "使い捨てじゃない、くり返し使えるタイプ",
+    "links": {
+      "rakuten": "https://hb.afl.rakuten.co.jp/ichiba/59606c32.253f0403.59606c33.7d962b94/_RTLink162732?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnrfonline%2Fnrff3d21e6724%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9",
+      "yahoo": "",
+      "amazon": "",
       "own": ""
     }
   }
