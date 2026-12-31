@@ -1066,7 +1066,7 @@
   {
     "no": 78,
     "name": "カフェタッセ ネコ缶のチョコ18枚",
-    "category": "食品",
+    "category": "食べもの",
     "image": "https://item-shopping.c.yimg.jp/i/n/naturobe_nr-03347_i_20221011154516",
     "price": 2916,
     "comment": "ネコの絵の缶に入ったベルギーチョコ6種類",
@@ -1089,6 +1089,20 @@
       "yahoo": "",
       "amazon": "",
       "own": "https://px.a8.net/svt/ejp?a8mat=4BGWQ7+9ZLWH6+4XVW+BW8O2&a8ejpredirect=https%3A%2F%2Fec.ed-inter.co.jp%2Fc%2Fgr1%2FPLAY%2FPLAY08%2F802595"
+    }
+  },
+  {
+    "no": 74,
+    "name": "オバケだぞ〜（メビウスゲームズ）",
+    "category": "おもちゃ・工作",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0461/4580215110603.jpg",
+    "price": 5220,
+    "comment": "4歳から2〜4人で遊べるボードゲーム",
+    "links": {
+      "rakuten": "https://hb.afl.rakuten.co.jp/ichiba/5a09b6e1.a6ea4054.5a09b6e7.90f5804e/_RTLink162732?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4580215110603-55-29297-n%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9",
+      "yahoo": "",
+      "amazon": "https://www.amazon.co.jp/dp/B0DY7KL9RS?linkCode=ll2&tag=tanchanmama-22&linkId=58a9ff609316801edde12a225fab44e3&ref_=as_li_ss_tl",
+      "own": ""
     }
   }
 ]
