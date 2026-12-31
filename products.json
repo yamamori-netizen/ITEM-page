@@ -1020,5 +1020,75 @@
       "amazon": "",
       "own": ""
     }
+  },
+  {
+    "no": 75,
+    "name": "花火みたいなLED電球",
+    "category": "家具・暮らし",
+    "image": "https://item-shopping.c.yimg.jp/i/n/antiqua_1j00686_i_20250327194829",
+    "price": 2090,
+    "comment": "光が花火のように広がるLED電球（E26）",
+    "links": {
+      "rakuten": "",
+      "yahoo": "https://yahoo.jp/6uHLxvt",
+      "amazon": "",
+      "own": ""
+    }
+  },
+  {
+    "no": 76,
+    "name": "今治フェイスタオル3枚セット",
+    "category": "キッチン・日用品",
+    "image": "https://item-shopping.c.yimg.jp/i/n/broome_0102-0310-0201_i_20261225160352",
+    "price": 2350,
+    "comment": "乾きやすさにこだわった今治のフェイスタオル",
+    "links": {
+      "rakuten": "",
+      "yahoo": "https://yahoo.jp/u3NtzC",
+      "amazon": "",
+      "own": ""
+    }
+  },
+  {
+    "no": 77,
+    "name": "富士山ロックグラス 木箱入",
+    "category": "キッチン・日用品",
+    "image": "https://item-shopping.c.yimg.jp/i/n/garandou_tajim-025_i_20260218151055",
+    "price": 5500,
+    "comment": "底に富士山がある田島硝子のグラス",
+    "links": {
+      "rakuten": "",
+      "yahoo": "https://yahoo.jp/9exUtp",
+      "amazon": "",
+      "own": ""
+    }
+  },
+  {
+    "no": 78,
+    "name": "カフェタッセ ネコ缶のチョコ18枚",
+    "category": "食品",
+    "image": "https://item-shopping.c.yimg.jp/i/n/naturobe_nr-03347_i_20221011154516",
+    "price": 2916,
+    "comment": "ネコの絵の缶に入ったベルギーチョコ6種類",
+    "links": {
+      "rakuten": "",
+      "yahoo": "https://yahoo.jp/SkYdPn",
+      "amazon": "",
+      "own": ""
+    }
+  },
+  {
+    "no": 82,
+    "name": "GENI 賢人パズル",
+    "category": "おもちゃ・工作",
+    "image": "https://shop.maple-me.com/images/no82_geni_kenjinpuzzle.jpg",
+    "price": 3300,
+    "comment": "ブロック7つで立方体を作る、56問の木のパズル",
+    "links": {
+      "rakuten": "",
+      "yahoo": "",
+      "amazon": "",
+      "own": "https://px.a8.net/svt/ejp?a8mat=4BGWQ7+9ZLWH6+4XVW+BW8O2&a8ejpredirect=https%3A%2F%2Fec.ed-inter.co.jp%2Fc%2Fgr1%2FPLAY%2FPLAY08%2F802595"
+    }
   }
 ]
