@@ -648,8 +648,9 @@
         var today = new Date();
         var all = (Array.isArray(data) ? data : []).filter(function (b) {
           if (!b || !safeUrl(b.href) || !bannerImg(b.img)) return false;
-          if (b.start && today < new Date(b.start + "T00:00:00+09:00")) return false;
-          if (b.end && today > new Date(b.end + "T23:59:59+09:00")) return false;
+          // start/end は "2027-01-01"（日付だけ＝その日の0:00/23:59:59）か "2027-01-15T09:59:59+09:00"（時刻つき）
+          if (b.start && today < new Date(b.start.indexOf("T") > 0 ? b.start : b.start + "T00:00:00+09:00")) return false;
+          if (b.end && today > new Date(b.end.indexOf("T") > 0 ? b.end : b.end + "T23:59:59+09:00")) return false;
           return true;
         });
         topBanners = all.filter(function (b) { return b.top; });
